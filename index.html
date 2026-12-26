@@ -1172,12 +1172,18 @@ function lockedBox(name,back){
   $('#lkb').onclick=back;$('#lkb').focus();
 }
 /* 관리자: 선생님의 구글 계정으로만 들어간다. 어느 계정이 선생님인지는 서버 보안 규칙만 안다 */
-function adminLogin(msg){
+const ADMIN_PIN='1314';/* 1차 비밀번호. 페이지 소스에서 보이므로 가벼운 가림막일 뿐이고, 진짜 잠금은 구글 로그인과 서버 규칙이다 */
+function adminLogin(){
+  ovBox(`<h2 class="y">관리자</h2><p>1차 비밀번호</p><form id="pf"><input id="pin" type="password" inputmode="numeric" maxlength="8" autocomplete="off" aria-label="관리자 1차 비밀번호"><div class="hint" id="ph2" style="margin-top:12px"></div><button class="go">확인</button><button class="go" type="button" id="pb" style="background:#83769C">BACK</button></form>`);
+  $('#pb').onclick=intro;$('#pin').focus();
+  $('#pf').onsubmit=e=>{e.preventDefault();if($('#pin').value===ADMIN_PIN)return adminGoogle();$('#pin').value='';$('#ph2').textContent='비밀번호가 달라요.';$('#pin').focus()};
+}
+function adminGoogle(msg){
   if(!HASFB){ovBox(`<h2 class="y">관리자</h2><p>Firebase를 연결하면 켜져요.</p><button class="mini" id="agb">BACK</button>`);$('#agb').onclick=intro;$('#agb').focus();return}
   if(NET.admin)return adminPanel();
   ovBox(`<h2 class="y">관리자</h2><div class="hint" id="agh">${msg||''}</div><div class="lv"><button class="go" id="agg">구글로 로그인</button></div><button class="mini" id="agb" style="margin-top:18px">BACK</button>`);
   $('#agb').onclick=intro;$('#agg').focus();NET.need().then(()=>NET.admin&&$('#agg')&&adminPanel()).catch(()=>{});
-  $('#agg').onclick=()=>{$('#agh').textContent='';NET.google().then(no=>no?adminLogin(`선생님 계정이 아니에요. (${esc(no)})`):adminPanel()).catch(e=>{if($('#agh'))$('#agh').textContent=/popup-closed|cancelled/.test(e.code)?'':/unauthorized-domain/.test(e.code)?'이 주소가 Firebase에 등록되지 않았어요.':/popup-blocked/.test(e.code)?'팝업 창을 허용해 주세요.':'로그인하지 못했어요. 다시 해 주세요.'})};
+  $('#agg').onclick=()=>{$('#agh').textContent='';NET.google().then(no=>no?adminGoogle(`선생님 계정이 아니에요. (${esc(no)})`):adminPanel()).catch(e=>{if($('#agh'))$('#agh').textContent=/popup-closed|cancelled/.test(e.code)?'':/unauthorized-domain/.test(e.code)?'이 주소가 Firebase에 등록되지 않았어요.':/popup-blocked/.test(e.code)?'팝업 창을 허용해 주세요.':'로그인하지 못했어요. 다시 해 주세요.'})};
 }
 function setOpen(k,on){
   const was=isOpen('multi')||isOpen('rec'),c={multi:isOpen('multi'),rec:isOpen('rec')};c[k]=on;c.until=Math.round(NET.now()+OPEN_MIN*6e4);
