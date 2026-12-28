@@ -227,7 +227,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #29ADFF;outline-offse
 @media (min-width:1000px){.epw #app{margin:0 auto 0 max(304px,calc(50% - var(--aw)/2))}.epw #ep{position:absolute;right:calc(100% + 18px);top:0;width:276px;margin:0;gap:12px}.epw #ep .eprow{display:block;border-left:0;border-top:5px solid var(--h);padding:10px}.epw #ep .eprow>.lb{display:block;width:auto;padding:0;margin-bottom:9px}.epw #ep .eprow>.lb small{display:inline;margin-left:8px}.epw #inv button{width:100%}.epw #ep #clip .box{margin:4px}.epw #ep #clip .row input{width:76px}.epw #ep #clip .row{gap:8px}.epw #ep #clip .row.o input{width:62px;font-size:15px}.epw #ep #clip .row.o .op{margin:0}.epw #ep #clip .go{padding:12px 13px;font-size:14px}.epw #ep.m .eprow:nth-child(3){display:none}}
 .vq2{display:none}.port_ .vq2{display:block;order:9}
 .port_ .sec .vi button{display:flex;justify-content:center;align-items:center;gap:8px;padding:6px 4px}.port_ .sec .vi button span{display:none}.port_ .sec .vi button .sp{--z:3!important}.port_ .sec .vk{min-height:26px}.port_ .sec .os{font-size:16px;padding:3px 6px}.port_ .sec .os .sp{--z:2!important}.port_ .sfr,.port_ .si{display:grid;grid-template-columns:64px 1fr;align-items:center}.port_ .sfr h3,.port_ .si h3{margin:0}
-/* 냉장창고: [b항] ×3. 두 줄 자리를 미리 비워 두어 아래 의뢰 칸이 오르내리지 않게 한다 */
+/* 냉장창고: [b항] ×3. 두 줄 자리를 미리 비워 두어 아래 주문 칸이 오르내리지 않게 한다 */
 .sg{display:inline-flex;align-items:center;gap:6px;margin-right:8px;white-space:nowrap}.sg b{font:13px var(--mv),'Press Start 2P','Do Hyeon',monospace;color:#FFF1E8}.sec .sg{margin-right:4px}.land .sec .vk,.epw #stk{min-height:80px;align-content:flex-start}.sec .vk{align-items:start}.land.low .sec .vk{display:grid;grid-template-columns:auto auto;justify-content:start;min-height:60px;gap:7px 10px}.land.low .sec .sg{margin:0;gap:4px}.land.low .sec .sg b{font-size:11px}.land.low .sec .vk .os{font-size:16px;padding:4px 5px;gap:4px}.land.low .sec .vk .sp{--z:2!important}.land.low .vk .emp{grid-column:1/-1}.land.low .vinfo{gap:6px}.land.low .vt,.land.low .vclk{padding:7px 10px;gap:4px}.land.low .vs1 b{font-size:20px}.land.low .sec{padding-bottom:7px}.land.low .sec h3{margin-bottom:6px}
 .land.low .vt{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between}.land.low .vs1{flex:1;margin-left:10px}.land.low .vt .vo{width:100%}.land.low .so .sls{gap:3px}.land.low .so .sls b{min-width:27px;font-size:16px;padding:4px 1px}.land.low .sec .vo{gap:9px}
 @media (max-height:959px){.land:not(.low) .so .sls{gap:3px}.land:not(.low) .so .sls b{min-width:29px;font-size:17px;padding:5px 2px}}
@@ -374,7 +374,7 @@ body{background:var(--dk)}body::before{content:"";position:fixed;inset:0;z-index
 #tbt .lit{background:#00E436!important;color:#000!important}#tbt button.dn{transform:translateY(4px);filter:brightness(1.15)}
 .tch .pr{pointer-events:auto;padding:9px 12px 10px;font-size:18px;background:#00E436;color:#000;box-shadow:0 0 0 3px #000}
 .tap{position:absolute;left:0;top:0;width:40px;height:40px;margin:-20px;z-index:9;pointer-events:none;border:4px solid #FFEC27;animation:tapr .35s steps(5) forwards}@keyframes tapr{to{opacity:0;border-width:1px}}
-/* 싱글, 가로: 가운데 공장, 왼쪽 냉장창고·아이템·스틱, 오른쪽 의뢰·버튼 */
+/* 싱글, 가로: 가운데 공장, 왼쪽 냉장창고·아이템·스틱, 오른쪽 주문·버튼 */
 .tl #app{margin:4px auto 0}
 .tl #ep{display:contents}.tl #ep .eprow{position:fixed;display:block;width:var(--sb);padding:9px;--rw:2px}
 .tl #ep .eprow:nth-child(1){left:16px;top:16px;padding-top:15px}.tl #ep .eprow:nth-child(2){right:16px;top:16px}.tl #ep .eprow:nth-child(3){left:16px;bottom:212px}
@@ -408,8 +408,10 @@ body{background:var(--dk)}body::before{content:"";position:fixed;inset:0;z-index
 .tch #clip .box.fin{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:40;width:min(640px,94vw);max-height:calc(100vh - 34px);overflow:auto;margin:0;padding:18px 16px}
 /* 대전 */
 .tch #vs.calc.low .si{display:block}.tch .gi b{display:none}
-.tch .port_{padding-bottom:0}.tch .land .vi button{padding:12px 2px 9px}
+.vs1 span,.vh b{white-space:nowrap}.tch .land.low .vs1{gap:5px;font-size:14px;margin-left:7px}.tch .land.low .vs1 b{font-size:18px}.tch .land.low .vh{font-size:15px}.tch .port_{padding-bottom:0}.tch .land .vi button{padding:12px 2px 9px}
 @media (max-height:639px){.tch .land.low .so .vo{gap:6px}.tch .land.low .so .sls b{min-width:21px;font-size:14px;padding:3px 1px}.tch.tl .kp,.tch .land .kp{grid-auto-rows:44px;gap:8px}#tc{--jz:132px}.tl #ep .eprow:nth-child(3){bottom:190px}}
+/* 완료 도장 */
+.ord.okd{position:relative;animation:none!important}.ord.okd .ob{visibility:hidden}.stp{position:absolute;right:7px;bottom:5px;transform:rotate(-5deg);font:normal 18px/1 'Do Hyeon','Apple SD Gothic Neo',sans-serif;color:#FFF1E8;background:#FF004D;border:2px solid #7E2553;padding:2px 7px 3px;white-space:nowrap}.tp .stp,.port_ .stp{font-size:16px;padding:1px 6px 2px}.os.okd{color:#008751}
 /* 나가기 버튼은 빨강 */
 .go.out{background:#FF004D;color:#FFF1E8;text-shadow:2px 2px 0 #7E2553}
 /* 조작 바꾸기 화면 */
@@ -430,7 +432,7 @@ body{background:var(--dk)}body::before{content:"";position:fixed;inset:0;z-index
   </div>
   <div id="ep" hidden>
     <div class="eprow"><span class="lb">냉장창고</span><div id="stk"></div></div>
-    <div class="eprow"><span class="lb">의뢰</span><div id="ords"></div></div>
+    <div class="eprow"><span class="lb">주문</span><div id="ords"></div></div>
     <div class="eprow"><span class="lb">아이템<small class="kh2">숫자키</small></span><div id="inv"></div></div>
   </div>
   <div id="tip"></div>
@@ -951,11 +953,11 @@ function newEndless(){
   G.score=0;G.shown=0;G.lives=MAXL;G.mode='endless';$('#sc').textContent='000000';
   yard.querySelectorAll('.it,.mk,.bd,.port').forEach(e=>e.remove());S=null;setGrid('endless');fit();
   const g={k:KS.slice(0,4),gap:2.6,neg:.3,mx:6};
-  S={endless:1,r:0,g,pic:1,items:[],queue:[],px:Math.floor(C/2)+.5,py:RW-.5,vx:0,vy:0,face:[0,1],carry:null,ph:'sort',piles:[],log:[],time:1,tmax:1,ts:-1,sp:g.gap-.8,el:0,lvl:0,orders:[],ot:4,oid:0,wv:10,rest:0,rs:-1,seen:new Set(),stock:{},inv:{calc:0,ion:0,lift:0},itT:18,boost:0,done:0};
+  S={endless:1,okd:[],r:0,g,pic:1,items:[],queue:[],px:Math.floor(C/2)+.5,py:RW-.5,vx:0,vy:0,face:[0,1],carry:null,ph:'sort',piles:[],log:[],time:1,tmax:1,ts:-1,sp:g.gap-.8,el:0,lvl:0,orders:[],ot:4,oid:0,wv:10,rest:0,rs:-1,seen:new Set(),stock:{},inv:{calc:0,ion:0,lift:0},itT:18,boost:0,done:0};
   S.tm={};KS.forEach(k=>{S.stock[k]=0;S.tm[k]=[]});zero();
   const p=document.createElement('div');p.className='port';p.innerHTML='<span>출하구</span>';yard.appendChild(p);S.port=p;placePort();
   $('#ov').hidden=true;yard.classList.remove('count');$('.ctn').firstChild.nodeValue='LEFT';$('#ctl').hidden=false;$('#done').hidden=true;$('#clip').hidden=true;tbs(1,1);$('#ep').hidden=false;$('#tbar').hidden=true;
-  say('같은 종류를 모아 E로 계산하고 출하구에 넣어요. 의뢰 빈칸 하나에 상자 하나!');
+  say('같은 종류를 모아 E로 계산하고 출하구에 넣어요. 주문 빈칸 하나에 상자 하나!');
   setSteps();epLayout();fit();epLayout();hud();renderOrders();renderStock();renderInv();redraw();phoneDown();
 }
 function endBox(){const b=genSmall(S.g),lk=Math.random()<WANT?lacking(S.orders,S.stock,[...S.items,...S.queue]):[];if(lk.length)b.k=lk[rnd(lk.length)];return b}
@@ -974,22 +976,22 @@ function endlessTick(dt){
   while(S.wv>0&&S.queue.length<2){S.wv--;S.queue.push(S.lvl>=1&&Math.random()<.1?genBig({k:S.g.k,bt:S.lvl>=3?['mul','neg','div']:['mul','neg'],ineg:S.lvl>=2}):endBox())}
   S.itT-=dt;if(S.itT<=0){S.itT=26+rnd(10);const ks=Object.keys(ITEM);S.queue.unshift({k:'I',item:ks[rnd(ks.length)]})}
   S.ot-=dt;if(S.ot<=0){S.ot=Math.max(18,30-S.lvl*2);if(S.orders.length<3)newOrder()}
-  let ch=0;
-  S.orders.forEach(o=>{o.t-=dt;if(o.t<=0&&!o.dead){ch=1;o.dead=1;lose('의뢰 실패!')}});
+  let ch=0;if(S.okd.some(o=>o.okd<=S.el)){S.okd=S.okd.filter(o=>o.okd>S.el);renderOrders()}
+  S.orders.forEach(o=>{o.t-=dt;if(o.t<=0&&!o.dead){ch=1;o.dead=1;lose('주문 실패!')}});
   if(ch){S.orders=S.orders.filter(o=>!o.dead);renderOrders()}
   S.orders.forEach(o=>{const e=document.querySelector(`[data-o="${o.id}"]`);if(e){e.querySelector('.ob i').style.width=clamp(o.t/o.tmax,0,1)*100+'%';e.classList.toggle('low',o.t<10)}});
 }
 function newOrder(){
   const sk=S.g.k.filter(k=>S.seen.has(k)),av=sk.length?sk:S.g.k,used=S.orders.map(o=>o.k),ks=av.filter(k=>!used.includes(k)),pool=ks.length?ks:av,k=pool[rnd(pool.length)];
   const need=3+rnd(2+Math.min(S.lvl,3)),tm=Math.max(50,50+need*8-S.lvl*3);
-  S.orders.push({id:++S.oid,k,need,t:tm,tmax:tm});toast('새 의뢰!','#29ADFF',30);renderOrders();checkOrders();
+  S.orders.push({id:++S.oid,k,need,t:tm,tmax:tm});toast('새 주문!','#29ADFF',30);renderOrders();checkOrders();
 }
 function checkOrders(){
   let ch=0;
-  S.orders.slice().sort((a,b)=>a.t-b.t).forEach(o=>{if(S.stock[o.k]>=o.need){S.stock[o.k]-=o.need;S.tm[o.k].splice(0,o.need);o.dead=1;ch=1;S.done++;addScore(100+o.need*10+Math.ceil(o.t)*2);toast(`의뢰 완료! ${hang(o.k)} ${o.need}상자`,'#00E436',30);if(S.done%5===0&&G.lives<MAXL){G.lives++;hearts();toast('LIFE +1','#FF77A8',60)}}});
+  S.orders.slice().sort((a,b)=>a.t-b.t).forEach(o=>{if(S.stock[o.k]>=o.need){S.stock[o.k]-=o.need;S.okd.push({...o,okd:S.el+FIN,l:S.tm[o.k].splice(0,o.need)});o.dead=1;ch=1;S.done++;addScore(100+o.need*10+Math.ceil(o.t)*2);toast(`주문 완료! ${hang(o.k)} ${o.need}상자`,'#00E436',30);if(S.done%5===0&&G.lives<MAXL){G.lives++;hearts();toast('LIFE +1','#FF77A8',60)}}});
   if(ch){S.orders=S.orders.filter(o=>!o.dead);renderOrders();renderStock()}
 }
-function renderOrders(){const fs=fillSlots(S.orders,S.tm);$('#ords').innerHTML=S.orders.length?S.orders.map(o=>ticket(o,fs.get(o),S.pic,3)).join(''):'<span class="emp">의뢰 기다리는 중…</span>'}
+function renderOrders(){const fs=fillSlots(S.orders,S.tm),l=withFin(S.orders,S.okd);$('#ords').innerHTML=l.length?l.map(o=>ticket(o,o.l||fs.get(o),S.pic,3)).join(''):'<span class="emp">주문 기다리는 중…</span>'}
 function renderStock(){const ks=S.g.k.filter(k=>S.stock[k]);$('#stk').innerHTML=ks.length?ks.map(k=>stockTag(k,S.stock[k],S.pic,3)).join(''):'<span class="emp">아직 비어 있어요</span>'}
 function fadeOut(){S.pic=0;S.items.forEach(i=>{i.el.remove();i.cy=i.tg=false;mkEl(i)});renderOrders();renderStock();toast('그림이 사라져요!','#FFEC27',-30);say('이제 문자만 보고 같은 종류를 찾아요!');redraw()}
 function renderInv(){$('#inv').innerHTML=Object.keys(ITEM).map((k,i)=>`<button data-it="${k}"${S.inv[k]?'':' disabled'} aria-label="${ITEM[k].n} 사용 (숫자키 ${i+1})"><span class="ik">${i+1}</span><i class="sp s-${k}" style="--z:${k==='lift'?3:3.4}"></i><span class="in">${ITEM[k].n}<br><b>×${S.inv[k]}</b>${k==='ion'&&S.boost>0?` <small>⚡${Math.ceil(S.boost)}초</small>`:''}</span></button>`).join('')}
@@ -1178,7 +1180,7 @@ function gameOver(){
   S.ph='over';const nr=G.score>0&&G.score>=G.hi;
   const o=ovm('');let n=9;const r=S.r;
   if(S.endless){const rk=rankAdd('s',NAME||'나',G.score,S.done);$('#clip').hidden=true;const mm=Math.floor(S.el/60),ss=Math.floor(S.el%60);
-    o.innerHTML=`<div class="box"><h2 class="r blink">GAME OVER</h2><p class="px">SCORE <span class="y">${pad(G.score,6)}</span></p><p class="px">HI <span class="y">${pad(G.hi,6)}</span></p>${nr?'<p class="px g blink">NEW RECORD!</p>':''}<p>버틴 시간 <b class="y">${mm}분 ${ss}초</b> · 해결한 의뢰 <b class="y">${S.done}개</b> · 레벨 <b class="y">${S.lvl+1}</b></p>${rankLine(rk)}<div class="lv"><button class="go" id="rty">RETRY</button><button class="go" id="mn2">MENU</button></div></div>`;
+    o.innerHTML=`<div class="box"><h2 class="r blink">GAME OVER</h2><p class="px">SCORE <span class="y">${pad(G.score,6)}</span></p><p class="px">HI <span class="y">${pad(G.hi,6)}</span></p>${nr?'<p class="px g blink">NEW RECORD!</p>':''}<p>버틴 시간 <b class="y">${mm}분 ${ss}초</b> · 완료한 주문 <b class="y">${S.done}개</b> · 레벨 <b class="y">${S.lvl+1}</b></p>${rankLine(rk)}<div class="lv"><button class="go" id="rty">RETRY</button><button class="go" id="mn2">MENU</button></div></div>`;
     $('#rty').onclick=newEndless;$('#mn2').onclick=intro;$('#rty').focus();return}
   o.innerHTML=`<div class="box"><h2 class="r blink">GAME OVER</h2><p class="px">SCORE <span class="y">${pad(G.score,6)}</span></p><p class="px">HI <span class="y">${pad(G.hi,6)}</span></p>${nr?'<p class="px g blink">NEW RECORD!</p>':''}<p class="px sm">CONTINUE?</p><div class="px cdnum y" id="cdn">9</div><button class="go" id="cont">CONTINUE${EN}</button><p class="sm">누르면 이 라인을 하트 3개로 다시 시작해요.<br>0이 되면 처음부터 시작해요.</p></div>`;
   goIv=setInterval(()=>{n--;$('#cdn').textContent=Math.max(n,0);if(n<-1){clearInterval(goIv);newGame()}},1000);
@@ -1239,7 +1241,7 @@ const SL=[
 const at=(x,y,h,st)=>`<div style="left:${x}px;top:${y}px;${st||''}">${h}</div>`,ar=(x,y)=>lb('▶',x,y,'#FFEC27');
 const pk=(k,tx,n,x,y)=>mc(k,tx,x,y,11).replace('class="it"','class="it pk"').replace('</b></div>',`</b></div><span class="cnt">${n}상자</span>`);
 const fz=(k,n,x,y)=>at(x,y,`<div class="fz">냉장창고<div class="sg"><span style="--c:${K[k].c}">${spr(k,2)}${k}항</span><b>×${n}</b></div></div>`),pt=(x,y)=>at(x,y,'<div class="port"><span>출하구</span></div>','--t:36px;width:36px;height:72px');
-const tk=(k,n,l,w,x,y)=>at(x,y,`<span class="ord sl" style="--c:${K[k].c}">${spr(k,2)}${slots(k,n,l)}<i class="ob"><i style="width:${w}%${w<20?';background:#FF004D':''}"></i></i></span>`);
+const tk=(k,n,l,w,x,y,ok)=>at(x,y,`<span class="ord sl${ok?' okd':''}" style="--c:${K[k].c}">${spr(k,2)}${slots(k,n,l)}<i class="ob"><i style="width:${w}%${w<20?';background:#FF004D':''}"></i></i>${ok?STP:''}</span>`);
 const GL=[
  {t:'PACK',st:()=>mm([[.5,1.3],[1.5,1.3]],'ok')+mc('a','3a',.5,1.3)+mc('a','-a',1.5,1.3)+kc('E',112,48,'pr')+ar(162,57)+pk('a','2a',2,5.6,1.3),
   c:'같은 종류끼리 붙이고 <b class="y">E</b>!<br>계수를 더하면 한 상자가 돼요.',
@@ -1248,7 +1250,9 @@ const GL=[
   c:'한 상자로 묶어 <b class="y">출하구</b>에 넣으면<br>냉장창고에 쌓여요.',
   T:{c:'묶은 상자를 들고 <b class="y">출하구를 눌러요.</b><br>냉장창고에 쌓여요.'}},
  {t:'ORDER',st:()=>tk('a',4,[3,-1,2,5],70,12,12)+at(208,30,'<b style="font-size:20px;font-weight:400;color:#00E436;background:#000;padding:2px 8px">+점수</b>')+tk('a',4,[3],4,12,82)+`<i class="sp s-h" style="--z:2.6;left:218px;top:96px"></i>`+lb('-1',246,100,'#FF004D'),
-  c:'<b class="y">의뢰의 빈칸</b>을 시간 안에 채우면 점수!<br><span class="sm">싱글은 놓치면 하트가 줄어요.</span>'},
+  c:'<b class="y">주문의 빈칸</b>을 시간 안에 채우면 점수!<br><span class="sm">싱글은 놓치면 하트가 줄어요.</span>'},
+ {t:'STORAGE',st:()=>fz('a',3,8,40)+ar(124,62)+tk('a',3,[3,-1,2],80,150,44,1),
+  c:'창고에 있는 상자는 주문이 오면 <b class="y">저절로</b> 나가요.<br>미리 쌓아 두면 좋아요!'},
  {t:'ZERO',st:()=>mm([[.4,1.3],[1.4,1.3]],'ok')+mc('b','3b',.4,1.3)+mc('b','-3b',1.4,1.3)+ar(94,57)+at(120,49,'<span class="zr">0!</span>')+ar(172,57)+fz('b',2,193,42),
   c:'합이 <b class="y">0</b>이면 출하구에 안 가도 돼요.<br><b class="y">바로 냉장창고로!</b>'},
  {t:'ITEM',st:()=>[['calc','대신 계산'],['ion','빨리 걷기'],['lift','자동 정리']].map(([k,n],i)=>at(14+i*96,18,`<div class="gi"><b>${i+1}</b>${spr(k,k==='lift'?3.4:4)}<span>${n}</span></div>`)).join(''),
@@ -1284,7 +1288,7 @@ function askOut(){
 function resume(){if(!paused)return;paused=false;$('#ov').hidden=true;if(S&&S.modal){const i=$('#clip input:not(:disabled)');i&&i.focus()}}
 function intro(){
   paused=false;clearInterval(goIv);const o=ovm('ttl0'),st=n=>`<span class="stars">${[1,2,3].map(i=>`<i class="sp s-star${i>n?'0':''}" style="--z:${innerWidth<480?2:3}"></i>`).join('')}</span>`,lv=(m,c,tx,n)=>`<button class="go" data-m="${m}" style="--b:${c}"><span>${tx}</span>${st(n)}</button>`;
-  o.innerHTML=`<div class="box"><h2 class="title">SORT FACTORY</h2><p class="ttl">동류항 정리 공장</p><p class="px sel">SELECT LEVEL</p><div class="lv">${lv('easy','#00E436','하 · EASY',1)}${lv('normal','#FFEC27','중 · NORMAL',2)}${lv('hard','#FF77A8','상 · HARD',3)}<button class="go" data-m="endless" style="--b:#29ADFF">∞ 무한 · ENDLESS<br><small>의뢰를 해결하며 끝까지 버티기</small></button></div><div class="foot"><button class="mini" id="howb">HOW TO PLAY</button><button class="mini kk" id="ctb">조작 바꾸기</button><button class="mini kk" id="recb">랭킹</button><button class="mini kk" id="admb">관리자</button></div></div>`;
+  o.innerHTML=`<div class="box"><h2 class="title">SORT FACTORY</h2><p class="ttl">동류항 정리 공장</p><p class="px sel">SELECT LEVEL</p><div class="lv">${lv('easy','#00E436','하 · EASY',1)}${lv('normal','#FFEC27','중 · NORMAL',2)}${lv('hard','#FF77A8','상 · HARD',3)}<button class="go" data-m="endless" style="--b:#29ADFF">∞ 무한 · ENDLESS<br><small>주문을 처리하며 끝까지 버티기</small></button></div><div class="foot"><button class="mini" id="howb">HOW TO PLAY</button><button class="mini kk" id="ctb">조작 바꾸기</button><button class="mini kk" id="recb">랭킹</button><button class="mini kk" id="admb">관리자</button></div></div>`;
   SKIN.title();
   $('#howb').onclick=()=>tutorial(intro);$('#ctb').onclick=()=>ctlMenu(intro);$('#recb').onclick=()=>records();$('#admb').onclick=()=>adminLogin();NET.rest();
   o.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{if(b.dataset.m==='endless')return store('sf_eg')?endlessMenu():endlessGuide();CFG=CHS[b.dataset.m];G.mode=b.dataset.m;setGrid(G.mode);fit();newGame()});
@@ -1378,7 +1382,7 @@ async function records(k,adm){
     if(!adm&&!isOpen('rec'))return lockedBox('랭킹',intro);
     try{const v=await NET.ref('rank/'+k).orderByChild('p').limitToLast(adm?100:10).once('value');l=[];v.forEach(c=>{l.push({...c.val(),key:c.key})});l.sort((a,b)=>b.p-a.p||a.t-b.t)}catch(e){return failBox(back)}
   }else l=(rankOf()[k]||[]).slice(0,10);
-  const o=ovBox(`<h2 class="y">랭킹</h2><div class="seg">${Object.keys(RK).map(x=>`<button class="mini kk" data-r="${x}" aria-pressed="${x===k}">${RK[x]}</button>`).join('')}</div>${l.length?`<div class="rs"><table class="rt"><tr class="th"><td></td><td>이름</td><td>의뢰</td><td>점수</td>${adm?'<td></td>':''}</tr>${l.map((x,i)=>`<tr><td>${i+1}</td><td class="nk">${esc(x.n)}</td><td>${+x.d}개</td><td>${+x.p}</td>${adm?`<td><button class="mini kk rx" data-x="${i}" aria-label="${esc(x.n)} 기록 지우기">지우기</button></td>`:''}</tr>`).join('')}</table></div>`:'<p class="sm" style="padding:24px 0">아직 기록이 없어요.</p>'}${HASFB?'':'<p class="sm">지금은 이 기기의 기록만 보여요.</p>'}<div class="hint" id="rch"></div><div class="foot" style="margin-top:4px">${adm&&l.length?`<button class="mini kk" id="rca" style="background:#FF77A8">${RK[k]} 모두 지우기</button>`:''}<button class="mini" id="rcb">BACK</button></div>`);
+  const o=ovBox(`<h2 class="y">랭킹</h2><div class="seg">${Object.keys(RK).map(x=>`<button class="mini kk" data-r="${x}" aria-pressed="${x===k}">${RK[x]}</button>`).join('')}</div>${l.length?`<div class="rs"><table class="rt"><tr class="th"><td></td><td>이름</td><td>주문</td><td>점수</td>${adm?'<td></td>':''}</tr>${l.map((x,i)=>`<tr><td>${i+1}</td><td class="nk">${esc(x.n)}</td><td>${+x.d}개</td><td>${+x.p}</td>${adm?`<td><button class="mini kk rx" data-x="${i}" aria-label="${esc(x.n)} 기록 지우기">지우기</button></td>`:''}</tr>`).join('')}</table></div>`:'<p class="sm" style="padding:24px 0">아직 기록이 없어요.</p>'}${HASFB?'':'<p class="sm">지금은 이 기기의 기록만 보여요.</p>'}<div class="hint" id="rch"></div><div class="foot" style="margin-top:4px">${adm&&l.length?`<button class="mini kk" id="rca" style="background:#FF77A8">${RK[k]} 모두 지우기</button>`:''}<button class="mini" id="rcb">BACK</button></div>`);
   const del=p=>NET.ref('rank/'+k+p).remove().then(()=>records(k,adm)).catch(()=>{if($('#rch'))$('#rch').textContent='지우지 못했어요.'});
   o.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>records(b.dataset.r,adm));
   const twice=(b,tx,f)=>b.onclick=()=>{if(b.sure)return f();o.querySelectorAll('.arm').forEach(e=>{e.sure=0;e.textContent=e.tx;e.classList.remove('arm')});b.tx=b.textContent;b.sure=1;b.textContent=tx;b.classList.add('arm')};
@@ -1388,14 +1392,14 @@ async function records(k,adm){
 
 /* ======================================================================
    대전 1대1 · 2대2
-   규칙(시뮬레이션)과 화면을 나눴다. 두 팀은 같은 상자와 같은 의뢰를 같은 순서로 받는다.
+   규칙(시뮬레이션)과 화면을 나눴다. 두 팀은 같은 상자와 같은 주문을 같은 순서로 받는다.
    좌표는 두 팀 모두 레일이 위(y=0)라고 보고 계산하고, 상대 공장만 그릴 때 위아래를 뒤집는다.
    ====================================================================== */
 const VC={time:300,rw:9,c:{1:13,2:16},due:[2,9,20],
   /* 상자는 몰려왔다가 쉰다(싱글과 같은 방식). w번째 물결: 상자 수, 간격(초), 레일에 올라가는 최대 칸 */
   wave:{1:w=>({size:Math.min(16,6+Math.floor(1.5*w)),gap:Math.max(1.6,3.4-.3*w),cap:Math.min(11,4+w),rest:Math.max(5,12-w)}),
         2:w=>({size:Math.min(24,9+Math.floor(2.5*w)),gap:Math.max(1.1,2.4-.2*w),cap:Math.min(14,6+Math.floor(1.5*w)),rest:Math.max(5,12-w)})}};
-/* 대전에는 하트가 없다. 오답은 3초 잠기고, 놓친 의뢰는 다음 의뢰가 8초 뒤에 온다 */
+/* 대전에는 하트가 없다. 오답은 3초 잠기고, 놓친 주문은 다음 주문이 8초 뒤에 온다 */
 const VLOCK=3,VLATE=8;
 const AIL={
  easy:{n:'하',spd:.6,react:1.1,calc:n=>4.5+1.8*n,open:10,err:.14},
@@ -1403,7 +1407,7 @@ const AIL={
  hard:{n:'상',spd:1,react:.2,calc:n=>1.2+.6*n,open:3,err:.03}};
 function vSeq(seed){
   const mk=s=>()=>{s=(s+0x6D2B79F5)|0;let x=Math.imul(s^s>>>15,1|s);x=x+Math.imul(x^x>>>7,61|x)^x;return((x^x>>>14)>>>0)/4294967296};
-  /* 상자의 종류를 '의뢰 순서'에서 뽑아 만든다. 그래서 두 팀이 받는 상자와 의뢰가 끝까지 똑같다. */
+  /* 상자의 종류를 '주문 순서'에서 뽑아 만든다. 그래서 두 팀이 받는 상자와 주문이 끝까지 똑같다. */
   const A=mk(seed),B=mk(seed^0x5bd1e995),bx=[],od=[],pool=[];let oj=0;
   const want=me=>{while(pool.length<9){const o=me.order(oj++);for(let i=0;i<o.need;i++)pool.push(o.k)}return pool.splice(A()*Math.min(9,pool.length)|0,1)[0]};
   const mix=(l,R)=>{for(let i=l.length-1;i>0;i--){const j=R()*(i+1)|0;[l[i],l[j]]=[l[j],l[i]]}return l};
@@ -1416,14 +1420,16 @@ function vSeq(seed){
       bx.push(...b)}return bx[i]},
     order(j){while(od.length<=j){const lv=Math.min(3,Math.floor(od.length/5));mix(KS.slice(0,4+lv),B).forEach(k=>{const need=3+(B()*(2+Math.min(lv,2))|0);od.push({k,need,tm:80+need*8-lv*4})})}return od[j]}};
 }
-/* 의뢰가 들어왔는데 모자란 종류는 더 자주 나온다. (싱글) */
+/* 주문이 들어왔는데 모자란 종류는 더 자주 나온다. (싱글) */
 const WANT=.6,VWANT=.75; // 싱글, 대전
 const FADE_S=130,FADE_V=90; // 그림과 색이 사라지는 때(초): 싱글, 대전
 const sup=x=>x,hang=k=>(k==='n'?'상수':K[k].n)+'항';
-/* 창고에 든 항을 급한 의뢰부터 차례로 칸에 넣는다 */
+/* 창고에 든 항을 급한 주문부터 차례로 칸에 넣는다 */
 function fillSlots(ords,terms){const used={},m=new Map();ords.slice().sort((a,b)=>a.t-b.t).forEach(o=>{const u=used[o.k]||0;m.set(o,(terms[o.k]||[]).slice(u,u+o.need));used[o.k]=u+o.need});return m}
-const slots=(k,need,l)=>`<span class="sls">${Array.from({length:need},(_,i)=>i<l.length?`<b class="on">${sup(lt(k,l[i]))}</b>`:`<b>${k==='n'?'숫자':'□'+sup(K[k].n)}</b>`).join('')}</span>`;
-const ticket=(o,l,pic,z)=>`<span class="ord sl" data-o="${o.id}" style="--c:${pic?K[o.k].c:'#C2C3C7'}">${pic?spr(o.k,z):''}${slots(o.k,o.need,l)}<i class="ob"><i></i></i></span>`;
+const slots=(k,need,l,fin)=>`<span class="sls">${Array.from({length:need},(_,i)=>i<l.length?`<b class="on">${sup(lt(k,l[i]))}</b>`:`<b${fin?' class="on"':''}>${fin?'✓':k==='n'?'숫자':'□'+sup(K[k].n)}</b>`).join('')}</span>`;
+/* 완료한 주문서는 도장을 찍어 FIN초 동안 보여 준 뒤 치운다. 점수와 창고는 완료한 순간에 이미 바뀌어 있다(보여 주기만 한다) */
+const FIN=1.4,STP='<em class="stp">완료!</em>',withFin=(l,f)=>[...l,...(l.length<3?f.slice(l.length-3):[])].sort((a,b)=>a.id-b.id);
+const ticket=(o,l,pic,z)=>`<span class="ord sl${o.okd?' okd':''}" data-o="${o.id}" style="--c:${pic?K[o.k].c:'#C2C3C7'}">${pic?spr(o.k,z):''}${slots(o.k,o.need,l,o.okd)}<i class="ob"><i></i></i>${o.okd?STP:''}</span>`;
 const stockTag=(k,n,pic,z)=>`<span class="sg"><span class="os" style="--c:${pic?K[k].c:'#C2C3C7'}">${pic?spr(k,z):''}<span>${sup(hang(k))}</span></span><b>×${n}</b></span>`;
 function lacking(ords,stock,items){
   const need={};ords.forEach(o=>need[o.k]=(need[o.k]||0)+o.need);
@@ -1432,7 +1438,7 @@ function lacking(ords,stock,items){
 function vMatch(n,lv,seed,human=true){
   const M={n,lv,human,C:VC.c[n],RW:VC.rw,el:0,pic:1,seq:vSeq(seed),ev:()=>{},end:null};M.PY=Math.floor(M.RW/2);
   M.T=[0,1].map(id=>{
-    const T={id,done:0,ship:0,over:false,items:[],stock:{},tm:{},inv:{calc:0,ion:0,lift:0},ords:[],due:[...VC.due],oi:0,bi:0,sp:2,w:0,left:VC.wave[n](0).size,rest:0,score:0,dm:1,dh:1};KS.forEach(k=>{T.stock[k]=0;T.tm[k]=[]});
+    const T={id,okd:[],done:0,ship:0,over:false,items:[],stock:{},tm:{},inv:{calc:0,ion:0,lift:0},ords:[],due:[...VC.due],oi:0,bi:0,sp:2,w:0,left:VC.wave[n](0).size,rest:0,score:0,dm:1,dh:1};KS.forEach(k=>{T.stock[k]=0;T.tm[k]=[]});
     T.A=Array.from({length:n},(_,i)=>({T,i,x:M.C/2+(i-(n-1)/2)*2,y:M.RW-1.5,vx:0,vy:0,ax:0,ay:0,face:[0,-1],flip:0,carry:null,busy:0,boost:0,ai:human&&!id&&!i?null:{...AIL[lv],wait:.3+i*.4,job:null}}));
     return T});
   return M;
@@ -1445,13 +1451,13 @@ const V_={
   pure:g=>g.every(i=>i.k===g[0].k),
   nearPort:(M,a)=>Math.hypot(Math.max(0,Math.abs(a.x-(M.C-.5))-.5),Math.max(0,Math.abs(a.y-(M.PY+1))-1))<=1,
   dropTile(M,T,a){const w=a.carry.w,p=[a.x+a.face[0]*.9,a.y+a.face[1]*.9],o=V_.occ(M,T);let best=null,bd=3;for(let y=1;y<M.RW;y++)for(let x=0;x<=M.C-w;x++){let ok=1;for(let k=0;k<w;k++)if(o.has((x+k)+','+y))ok=0;if(!ok)continue;const d=Math.hypot(x+w/2-p[0],y+.5-p[1]);if(d<bd){bd=d;best=[x,y]}}return best},
-  rm(T,l){l.forEach(i=>{i.gone=1;i.by=null});T.items=T.items.filter(i=>!i.gone);T.dm=1},
+  rm(T,l){l.forEach(i=>{if(i.pk)T.sh=i;i.gone=1;i.by=null});T.items=T.items.filter(i=>!i.gone);T.dm=1},
   add(T,it){it.w=it.big?2:1;T.items.push(it);T.dm=1;return it},
   pick(M,T,a,i){if(i.by||i.lock||i.gone||a.carry)return false;if(i.item){V_.rm(T,[i]);T.inv[i.item]++;T.dh=1;M.ev(T,ITEM[i.item].n+' GET!','#00E436');return true}i.by=a;a.carry=i;i.mv=(i.mv||0)+1;T.dm=1;return true},
   drop(M,T,a,q){const i=a.carry;if(!i||!q)return false;i.x=q[0]+i.w/2;i.y=q[1]+.5;i.belt=false;i.by=null;a.carry=null;T.dm=1;return true},
   miss(M,T,msg){if(!T.over)M.ev(T,msg,'#FF004D')},
   stock(M,T,k,n,l){T.stock[k]+=n;T.tm[k].push(...l);T.ship+=n;T.dh=1;V_.fill(M,T)},
-  fill(M,T){T.ords.slice().sort((a,b)=>a.t-b.t).forEach(o=>{if(T.stock[o.k]<o.need)return;T.stock[o.k]-=o.need;T.tm[o.k].splice(0,o.need);T.ords=T.ords.filter(x=>x!==o);T.done++;T.score+=100+o.need*10+Math.ceil(o.t)*2;T.due.push(M.el+1.5);T.dh=1;M.ev(T,'의뢰 완료!','#00E436');})},
+  fill(M,T){T.ords.slice().sort((a,b)=>a.t-b.t).forEach(o=>{if(T.stock[o.k]<o.need)return;T.stock[o.k]-=o.need;T.okd.push({...o,okd:M.el+FIN,l:T.tm[o.k].splice(0,o.need)});T.ords=T.ords.filter(x=>x!==o);T.done++;T.score+=100+o.need*10+Math.ceil(o.t)*2;T.due.push(M.el+1.5);T.dh=1;M.ev(T,'주문 완료!','#00E436');})},
   pack(M,T,g){const a=g.slice().sort((p,q)=>p.y-q.y||p.x-q.x)[0],k=g[0].k,n=g.length,c=sum(g);V_.rm(T,g);if(c===0){M.ev(T,`합이 0! ${hang(k)} ${n}상자 바로 창고로`,'#FFEC27',ZT);V_.stock(M,T,k,n,g.map(i=>i.c));return null}return V_.add(T,{k,c,n,tm:g.map(i=>i.c),pk:1,x:a.x,y:a.y})},
   ship(M,T,a){const i=a.carry;V_.rm(T,[i]);a.carry=null;M.ev(T,`${hang(i.k)} ${i.n}상자 출하`,'#29ADFF');V_.stock(M,T,i.k,i.n,i.tm)},
   open(M,T,b){V_.rm(T,[b]);const o=V_.occ(M,T),l=[];for(let y=1;y<M.RW;y++)for(let x=0;x<M.C;x++)if(!o.has(x+','+y))l.push([x,y,Math.hypot(x+.5-b.x,y+.5-b.y)]);l.sort((u,v)=>u[2]-v[2]);b.terms.forEach((x,i)=>l[i]&&V_.add(T,{k:x.k,c:x.c,x:l[i][0]+.5,y:l[i][1]+.5}))},
@@ -1486,12 +1492,12 @@ function vStep(M,dt){
     else if(!T.left){T.rest=W.rest;T.more=Math.max(0,15-4*T.w);}
     T.sp+=dt;const nx=M.seq.box(T.bi),w=nx.big?2:1;
     if(T.left&&T.rest<=0&&T.sp>=(load<2?Math.min(1.1,W.gap):load>W.cap*.55?W.gap*1.7:W.gap)&&load+w<=W.cap&&!T.items.some(i=>i.belt&&!i.by&&i.x-i.w/2<.55+w)){T.sp=0;T.left--;T.bi++;V_.add(T,{...nx,si:T.bi-1,x:.5+w/2,y:.5,belt:true})}
-    /* 의뢰: 하나를 끝내면 곧바로 다음 것이 온다 */
+    /* 주문: 하나를 끝내면 곧바로 다음 것이 온다 */
     T.due=T.due.filter(d=>{if(M.el<d)return true;const o=M.seq.order(T.oi++);T.ords.push({...o,t:o.tm,id:T.oi});T.dh=1;return false});V_.fill(M,T);
-    T.ords.forEach(o=>{o.t-=dt;if(o.t<=0&&!T.over){o.dead=1;T.due.push(M.el+VLATE);T.dh=1;V_.miss(M,T,'의뢰 실패')}});T.ords=T.ords.filter(o=>!o.dead);
+    T.ords.forEach(o=>{o.t-=dt;if(o.t<=0&&!T.over){o.dead=1;T.due.push(M.el+VLATE);T.dh=1;V_.miss(M,T,'주문 실패')}});T.ords=T.ords.filter(o=>!o.dead);
     T.A.forEach(a=>{if(T.over)return;if(a.rem)return vLerp(a,dt);if(a.ai)vThink(M,a,dt);vMove(M,a,dt)});
   });
-  /* 컴퓨터는 절반이 지났는데 의뢰가 5개 넘게 뒤지면 기권한다 */
+  /* 컴퓨터는 절반이 지났는데 주문이 5개 넘게 뒤지면 기권한다 */
   if(M.human&&!M.T[1].over&&!M.T[0].over&&M.el>VC.time/2&&M.T[0].done-M.T[1].done>=5){vGive(M.T[1]);M.ask=1}
   if(M.el>=VC.time&&!M.net)vEnd(M,'time');
 }
@@ -1556,11 +1562,11 @@ function startVS(n,lv){const M=vMatch(n,lv,Math.random()*2**31|0);vBoot(M,M.T[0]
 function vBoot(M,me,who,net){
   S=null;$('#ov').hidden=true;app.hidden=true;vs.hidden=false;zero();const n=M.n;
   tbs(1,1);V={M,me,net,pre:3,modal:null,ht:0,t:40,sec:-1,done:0};
-  const team=(id,nm)=>`<div class="vt v${id}"><div class="vh"><b>${nm}</b></div><div class="vs1"><b class="vd">0</b><span>의뢰</span><span class="vp"></span></div>${id?'<div class="vo"></div>':''}</div>`;
-  vs.innerHTML=`<div class="vtop"><span id="tp0"></span><b class="px" id="tpc"></b><span id="tp1" style="text-align:right"></span></div><div class="vinfo">${team(1,n>1?'상대 팀':'상대')}<div class="vclk"><b>5:00</b><button class="mini kk" id="vq">기권</button></div>${team(0,n>1?'우리 팀':'나')}<section class="sec sfr"><h3>냉장창고</h3><div class="vk"></div></section><section class="sec so"><h3>의뢰</h3><div class="vo" id="myo"></div></section></div><div class="vmap">${[1,0].map(id=>`<div class="vy y${id}"><div class="mks"></div><div class="belt"></div><div class="ctn">${id?'상대':'우리'}</div><div class="port"><span>출하구</span></div>${id?'':'<div class="gh" hidden></div><div class="pr" hidden></div>'}</div>`).join('')}<div class="vov" hidden></div></div><div class="vside"><section class="sec si"><h3>아이템</h3><div class="vi"></div></section><div class="vcalc" hidden></div><div class="vmsg"></div><button class="mini kk vq2" id="vq2">기권</button><div class="vkeys"><p><b>방향키</b>이동</p><p><b>SPACE</b>집기/놓기</p><p><b>E</b>묶기</p><p><b>Q</b>큰 상자 열기</p><p><b>1 2 3</b>아이템</p></div></div>`;
+  const team=(id,nm)=>`<div class="vt v${id}"><div class="vh"><b>${nm}</b></div><div class="vs1"><b class="vd">0</b><span>주문</span><span class="vp"></span></div>${id?'<div class="vo"></div>':''}</div>`;
+  vs.innerHTML=`<div class="vtop"><span id="tp0"></span><b class="px" id="tpc"></b><span id="tp1" style="text-align:right"></span></div><div class="vinfo">${team(1,n>1?'상대 팀':'상대')}<div class="vclk"><b>5:00</b><button class="mini kk" id="vq">기권</button></div>${team(0,n>1?'우리 팀':'나')}<section class="sec sfr"><h3>냉장창고</h3><div class="vk"></div></section><section class="sec so"><h3>주문</h3><div class="vo" id="myo"></div></section></div><div class="vmap">${[1,0].map(id=>`<div class="vy y${id}"><div class="mks"></div><div class="belt"></div><div class="ctn">${id?'상대':'우리'}</div><div class="port"><span>출하구</span></div>${id?'':'<div class="gh" hidden></div><div class="pr" hidden></div>'}</div>`).join('')}<div class="vov" hidden></div></div><div class="vside"><section class="sec si"><h3>아이템</h3><div class="vi"></div></section><div class="vcalc" hidden></div><div class="vmsg"></div><button class="mini kk vq2" id="vq2">기권</button><div class="vkeys"><p><b>방향키</b>이동</p><p><b>SPACE</b>집기/놓기</p><p><b>E</b>묶기</p><p><b>Q</b>큰 상자 열기</p><p><b>1 2 3</b>아이템</p></div></div>`;
   M.T.forEach(T=>{T.y=v$('.y'+T.id);T.mk=T.y.querySelector('.mks');T.els=[];T.box=v$('.v'+T.id);
     T.A.forEach(a=>{const e=document.createElement('div');e.className='me';e.innerHTML=`<span class="nm nk">${esc(who(a))}</span><span class="bb">계산중...</span><span class="sw"><span class="bob"><i class="sp s-w${T.id?'2':a===V.me?'':'3'} face"></i></span></span><i class="sp s-c clip"></i>`;T.y.appendChild(e);a.el=e;a.fc=e.querySelector('.face');a.nmEl=e.firstChild})});
-  M.ev=(T,s,c,ms)=>{if(V.net&&T.id&&!/의뢰|그림|합이/.test(s))return;const e=document.createElement('div');e.className='toast'+(T.id?' op':'');e.textContent=s;e.style.color=c;e.style.top=30+(T.tn=((T.tn||0)+1)%4)*9+'%';if(ms)e.style.animationDuration=ms+'ms';T.y.appendChild(e);setTimeout(()=>e.remove(),ms||1300)};
+  M.ev=(T,s,c,ms)=>{if(V.net&&T.id&&!/주문|그림|합이/.test(s))return;const e=document.createElement('div');e.className='toast'+(T.id?' op':'');e.textContent=s;e.style.color=c;e.style.top=30+(T.tn=((T.tn||0)+1)%4)*9+'%';if(ms)e.style.animationDuration=ms+'ms';T.y.appendChild(e);setTimeout(()=>e.remove(),ms||1300)};
   $('#vq').onclick=$('#vq2').onclick=e=>{e.target.blur();vLeave()};
   v$('.vi').onclick=e=>{const b=e.target.closest('button');if(b){b.blur();vItem(b.dataset.it)}};
   v$('.vcalc').addEventListener('click',vCalcClick);
@@ -1606,9 +1612,10 @@ function vDraw(){
 function vHud(f){
   const M=V.M,sec=Math.max(0,Math.ceil(VC.time-M.el));if(sec!==V.sec){V.sec=sec;const c=v$('.vclk b');c.textContent=Math.floor(sec/60)+':'+pad(sec%60,2);c.classList.toggle('lowt',sec<=30);$('#tpc').textContent=c.textContent;$('#tpc').classList.toggle('lowt',sec<=30)}
   M.T.forEach(T=>{
+    if(T.okd.some(o=>o.okd<=M.el)){T.okd=T.okd.filter(o=>o.okd>M.el);T.dh=1}
     if(T.dh||f){T.dh=0;const b=T.box,z=s=>b.querySelector(s);z('.vd').textContent=T.done;z('.vp').textContent=T.score+'점';$('#tp'+T.id).innerHTML=`<span style="color:${T.id?'#FF77A8':'#29ADFF'}">${T.id?'상대':M.n>1?'우리':'나'}</span> <b class="y" style="font-size:20px;font-weight:400">${T.done}</b>건 ${T.score}점`;
       const P=M.pic,fs=fillSlots(T.ords,T.tm);
-      (T.id?z('.vo'):$('#myo')).innerHTML=T.ords.map(o=>T.id?`<span class="os" style="--c:${P?K[o.k].c:'#C2C3C7'}">${P?spr(o.k,2):sup(hang(o.k))}<span class="dots">${Array.from({length:o.need},(_,i)=>`<i${i<fs.get(o).length?' class="on"':''}></i>`).join('')}</span></span>`:ticket(o,fs.get(o),P,3)).join('');
+      (T.id?z('.vo'):$('#myo')).innerHTML=withFin(T.ords,T.okd).map(o=>T.id?`<span class="os${o.okd?' okd':''}" style="--c:${P?K[o.k].c:'#C2C3C7'}">${P?spr(o.k,2):sup(hang(o.k))}<span class="dots">${Array.from({length:o.need},(_,i)=>`<i${o.okd||i<fs.get(o).length?' class="on"':''}></i>`).join('')}</span>${o.okd?'완료!':''}</span>`:ticket(o,o.l||fs.get(o),P,3)).join('');
       if(!T.id){const ks=KS.filter(k=>T.stock[k]);v$('.vk').innerHTML=ks.length?ks.map(k=>stockTag(k,T.stock[k],P,3)).join(''):'<span class="emp">비었어요</span>';
         v$('.vi').innerHTML=Object.keys(ITEM).map((k,i)=>`<button data-it="${k}"${T.inv[k]?'':' disabled'} aria-label="${ITEM[k].n}"><em>${i+1}</em>${spr(k,k==='lift'?2.8:3.2)}<span>${ITEM[k].n}</span><b>×${T.inv[k]}</b></button>`).join('')}}
     if(!T.id)T.ords.forEach(o=>{const e=vs.querySelector(`[data-o="${o.id}"]`);if(e){e.querySelector('.ob i').style.width=clamp(o.t/o.tm,0,1)*100+'%';e.classList.toggle('low',o.t<12)}})});
@@ -1704,8 +1711,8 @@ function vAsk(){
 function vExit(){V=null;vs.hidden=true;vs.innerHTML='';app.hidden=false;zero();setGrid('easy');CFG=CHS.easy;G.mode='easy';fit();newRound(0)}
 function vResult(){
   if(!V)return;if(V.net)vEnd(V.M,V.M.end.why);const M=V.M,E=M.end,[a,b]=M.T,X=V.net,name=X?X.names().join(' & '):'',rk=X&&(M.n<2||X.lead)?rankAdd('v'+M.n,M.n<2?NAME||'나':name,a.score,a.done):{};if(X)X.stop();
-  const why=a.gave?'기권했어요.':b.gave?'상대가 기권했어요.':E.tie?'의뢰 수가 같아서 점수로 정했어요.':'5분 끝!';
-  const o=v$('.vov'),col=(T,n)=>`<div><span>${n}</span><b class="px">${T.done}</b><small>의뢰</small><small class="y">${T.score}점</small></div>`;o.hidden=false;
+  const why=a.gave?'기권했어요.':b.gave?'상대가 기권했어요.':E.tie?'주문 수가 같아서 점수로 정했어요.':'5분 끝!';
+  const o=v$('.vov'),col=(T,n)=>`<div><span>${n}</span><b class="px">${T.done}</b><small>주문</small><small class="y">${T.score}점</small></div>`;o.hidden=false;
   o.innerHTML=`<div class="box"><h2 class="${E.win===0?'g':E.win===1?'r':'y'}" style="font-size:24px">${E.win===0?'승리!':E.win===1?'패배':'무승부'}</h2><div class="vr">${col(a,M.n>1?'우리 팀':'나')}<em>:</em>${col(b,M.n>1?'상대 팀':'상대')}</div><p class="sm">${why}</p>${X&&M.n>1?`<p class="nk" style="margin-bottom:8px">${esc(name)}</p>`:''}${rankLine(rk)}<button class="go" id="vag">다시 하기</button><button class="go" id="vmn" style="background:#83769C">메뉴</button></div>`;
   $('#vag').onclick=()=>{if(!X)return startVS(M.n,M.lv);const R=ROOM;vExit();if(!R)return backLobby();if(R.dead)return drawRoom();if(R.host)R.r.child('go').remove().catch(()=>{});R.back();R.r.child(`pl/${R.slot}/r`).set(1).catch(()=>{});drawRoom()};
   $('#vmn').onclick=()=>{vExit();if(!X)return practice();const d=ROOM&&ROOM.dead;leaveRoom(d);backLobby()};$('#vag').focus();
@@ -1838,7 +1845,7 @@ function practice(){
    한 팀의 공장은 그 팀에서 한 명(대표)의 기기가 계산해 서버에 올리고, 나머지는 받아서 보여 준다.
    내 캐릭터는 늘 내 기기에서 바로 움직인다. 대표가 아닌 팀원의 집기·놓기·계산은 대표에게 부탁(q)으로 보내고, 화면에는 먼저 반영한다.
    대표가 끊기면 다른 팀원이 이어받고, 빈자리는 컴퓨터가 맡는다.
-     g/팀/i/번호  상자 하나      g/팀/m  의뢰·창고·점수      g/팀/r  레일 차례      g/팀/e  알림
+     g/팀/i/번호  상자 하나      g/팀/m  주문·창고·점수      g/팀/r  레일 차례      g/팀/e  알림
      p/자리  위치      q/자리/번호  부탁      gv/자리  기권      ch  상대 기권 뒤 고른 것      ad  멈춘 시간
    ====================================================================== */
 const SEND=.15,AWAY=30,ITK=Object.keys(ITEM); // 보내는 간격(초), 이만큼 끊겨 있으면 기권(초)
@@ -1861,9 +1868,15 @@ function netStart(R){
   /* 서버에서 온 상자. 내가 방금 먼저 반영한 상자는 잠깐 기다렸다가 맞춘다 */
   const recv=(T,id,s)=>{T.srv[id]=s;if(!T.rem)return;const w=X.wait[id];if(T.id===0&&w){const i=T.map[id];if((s==null&&!i)||(i&&s===ser(T,i))){delete X.wait[id];return}if(w>performance.now())return;delete X.wait[id]}apply(T,id,s)};
   const hold=(...ids)=>ids.forEach(id=>X.wait[id]=performance.now()+1300);
-  /* ---- 의뢰·창고·점수 ---- */
+  /* ---- 주문·창고·점수 ---- */
   const meta=T=>JSON.stringify({o:T.ords.map(o=>[o.id-1,Math.round((o.te=o.te||M.el+o.t)*10)/10]),s:Object.fromEntries(KS.filter(k=>T.stock[k]).map(k=>[k,T.tm[k]])),v:[T.inv.calc,T.inv.ion,T.inv.lift],d:T.done,p:T.score,h:T.ship,...(T.fin?{f:1}:{})});
-  const readMeta=(T,s)=>{const m=JSON.parse(s),old=new Map(T.ords.map(o=>[o.id,o]));T.ords=(m.o||[]).map(([j,te])=>{const o=old.get(j+1)||{...M.seq.order(j),id:j+1};o.te=te;o.t=te-M.el;return o});
+  /* 다른 기기가 계산하는 팀: 완료 수가 늘었으면 어느 주문이 끝났는지 알아내 도장을 보여 준다. 오자마자 끝나 목록에 없던 주문은 번호 순서로 안다 */
+  const sawDone=(T,m)=>{const now=(m.o||[]).map(o=>o[0]+1),n=m.d-T.done,top=T.top||0;if(T.seenM&&n>0&&n<4){
+      const f=fillSlots(T.ords,T.tm),l=T.ords.filter(o=>!now.includes(o.id)&&o.te>M.el+.3).slice(0,n);for(let id=top+1;l.length<n;id++)if(!now.includes(id))l.push({...M.seq.order(id-1),id});
+      l.forEach(o=>{const P=[T.sh,...T.items.filter(i=>i.pk&&i.by)].find(i=>i&&i.k===o.k);T.okd.push({...o,okd:M.el+FIN,l:[...(f.get(o)||T.tm[o.k]),...(P?P.tm:[])].slice(0,o.need)})});T.sh=null; /* T.sh: 방금 출하한 상자. 채워진 항을 보여 주는 데 쓴다 */
+      T.top=Math.max(top,...l.map(o=>o.id))}
+    T.seenM=1;T.top=Math.max(T.top||0,...now)};
+  const readMeta=(T,s)=>{const m=JSON.parse(s),old=new Map(T.ords.map(o=>[o.id,o]));sawDone(T,m);T.ords=(m.o||[]).map(([j,te])=>{const o=old.get(j+1)||{...M.seq.order(j),id:j+1};o.te=te;o.t=te-M.el;return o});
     KS.forEach(k=>{const l=m.s&&m.s[k]||[];T.tm[k]=l.slice();T.stock[k]=l.length});[T.inv.calc,T.inv.ion,T.inv.lift]=m.v;T.done=m.d;T.score=m.p;T.ship=m.h;T.fin=m.f;T.dh=1};
   const sub=T=>{const s=T.id?1-side:side,g=`g/${s}/`,k0=offs.length;T.evq=fresh?'':undefined;
     on(g+'i','child_added',v=>recv(T,v.key,v.val()));on(g+'i','child_changed',v=>recv(T,v.key,v.val()));on(g+'i','child_removed',v=>recv(T,v.key,null));
