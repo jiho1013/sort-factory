@@ -421,6 +421,20 @@ body{background:var(--dk)}body::before{content:"";position:fixed;inset:0;z-index
 .jm{position:relative;width:78px;height:78px;background:#0b0f24;box-shadow:0 0 0 3px #000,0 0 0 6px var(--s1),0 0 0 8px #000}.jm b{width:36px;height:36px;margin:-18px;transform:translateX(18px)}.cp .jm{width:62px;height:62px;margin-left:8px}.tu .jm{position:absolute}
 .s-tap{--u:var(--u-tap);--w:11;--h:13}.hnd{animation:kp 1s steps(2) infinite}.kc{display:grid;place-items:center;width:56px;height:36px;font-size:17px;background:#00E436}
 @media (prefers-reduced-motion:reduce){.hnd,.tap{animation:none}.tap{display:none}}
+/* ======== 벨트 합체 ======== */
+.mbelt{position:absolute;left:0;top:calc(var(--t)*8);width:100%;height:calc(var(--t)*2);background:var(--tx-belt) 0 0/64px 100%;image-rendering:pixelated;z-index:4;box-shadow:0 0 0 4px #000,0 0 0 8px #FFEC27,0 0 34px 12px rgba(255,200,40,.55);animation:bl calc(var(--bs,.2s)*3) steps(32) infinite;touch-action:none;user-select:none;-webkit-user-select:none}
+.mbelt .rl{position:absolute;left:0;right:0;top:0;height:calc(var(--t)*.26);background:repeating-linear-gradient(135deg,#FFEC27 0 12px,#17152a 12px 24px);border-block:3px solid #000}
+.mctn{position:absolute;left:0;top:0;width:calc(var(--t)*1.35);height:100%;background:var(--tx-ctn) 0 0/100% 100%;image-rendering:pixelated;display:grid;place-items:center;font:calc(var(--t)*.42)/1.15 'Do Hyeon','Apple SD Gothic Neo',sans-serif;text-align:center;color:#FFF1E8;text-shadow:2px 0 #000,-2px 0 #000,0 2px #000,0 -2px #000}
+.it.mb1{z-index:4;pointer-events:none}.it.mb1.cy{z-index:7}
+.lamp{position:absolute;top:calc(var(--t)*9 - 9px);width:26px;height:18px;z-index:4;background:#FF004D;box-shadow:0 0 0 3px #000,inset 5px 4px 0 #FF77A8,0 0 26px 12px rgba(255,0,77,.75);animation:bk .5s steps(2) infinite}
+.redy{position:absolute;inset:0;z-index:4;background:rgba(255,0,77,.13);pointer-events:none;animation:bk 1s steps(2) infinite}
+.bnr{position:absolute;left:50%;top:calc(var(--t)*5.9);z-index:18;transform:translate(-50%,-50%);font:clamp(24px,calc(var(--t)*.85),34px)/1.2 'Do Hyeon','Apple SD Gothic Neo',sans-serif;white-space:nowrap;background:#FF004D;color:#FFF1E8;padding:8px 20px 12px;box-shadow:0 0 0 4px #000,0 0 0 8px #FFEC27,0 0 0 12px #000;text-shadow:3px 3px 0 #7E2553;text-align:center;pointer-events:none}.bnr small{display:block;font-size:max(15px,.53em);color:#FFEC27}
+.tmr{position:absolute;z-index:5;right:6px;top:calc(var(--t)*9);transform:translateY(-50%);font:calc(var(--t)*.48) 'Press Start 2P',monospace;color:#FFEC27;background:#000;padding:.45em .3em .3em .4em;box-shadow:0 0 0 3px #FFEC27;pointer-events:none}
+/* 합이 0: 글자만 크게 */
+.toast.zero{font-size:clamp(17px,4.6vw,25px);line-height:1.3;word-break:keep-all}.vy .toast.zero{font-size:clamp(15px,calc(var(--t)*.6),25px)}.vy .toast.zero.op{font-size:clamp(12px,calc(var(--t)*.42),17px)}
+/* 합치기 직전에 상자가 컨테이너로 빨려 들어가고, 끝나면 도로 나온다 */
+.zin .belt{animation-direction:reverse;animation-duration:calc(var(--bs,.2s)*.8)}.zout .belt{animation-duration:calc(var(--bs,.2s)*.8)}.zin .vy>.ctn,.zout .vy>.ctn{animation:zct .2s steps(2) infinite}@keyframes zct{50%{margin-left:3px}}
+@media (prefers-reduced-motion:reduce){.zin .vy>.ctn,.zout .vy>.ctn,.mbelt,.lamp,.redy{animation:none}}
 </style>
 </head>
 <body>
@@ -672,7 +686,7 @@ function tAxis(x,y,C,py,H){
   const d=Math.hypot(X-x,Y-y)||1,s=g.t==='go'?Math.min(1,d/.45):1;return [(X-x)/d*s,(Y-y)/d*s];
 }
 const HS={ok:i=>S.items.includes(i)&&i!==S.carry,get:i=>{if(!S.carry)takeIt(i);analyze()},put:q=>{if(!S.carry)return;const o=occSet();if(!o.has(q+'')&&(S.carry.w<2||!o.has((q[0]+1)+','+q[1]))){putAt(q);analyze()}else act()},ship:()=>act(),open:i=>openBig(i)};
-const HV={ok:i=>!i.gone&&!i.by&&!i.lock,get:i=>{if(!V.me.carry)vTake(i)},put:q=>{const a=V.me;if(!a.carry)return;const o=V_.occ(V.M,V.M.T[0]);if(!o.has(q+'')&&(a.carry.w<2||!o.has((q[0]+1)+','+q[1])))vPut(q);else vAct()},ship:()=>vAct(),open:()=>vOpen()};
+const HV={ok:i=>i.z?zOn(V.M,i):!i.gone&&!i.by&&!i.lock&&!(i.belt&&V.M.T[0].mg),zget:i=>{const a=V.me;if(!a.carry&&!a.zp)V.M.claim(a,i)},get:i=>{if(!V.me.carry)vTake(i)},put:q=>{const a=V.me;if(!a.carry)return;const o=V_.occ(V.M,V.M.T[0]);if(!o.has(q+'')&&(a.carry.w<2||!o.has((q[0]+1)+','+q[1])))vPut(q);else vAct()},ship:()=>vAct(),open:()=>vOpen()};
 /* ---- 공장을 눌렀을 때: 무엇을 할지 목표를 정한다 ---- */
 function tTap(e,el,t,m){ // m: 칸 수, 상자, 든 상자, 막힌 칸
   const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/t,y=(e.clientY-r.top)/t,{C,RW,py,items,carry}=m;
@@ -689,7 +703,8 @@ function tTap(e,el,t,m){ // m: 칸 수, 상자, 든 상자, 막힌 칸
 const tDo=k=>{TC.g=null;V?({SPACE:vAct,Q:vOpen,E:vPack})[k]():({SPACE:act,Q:qOpen,E:ePack})[k]()};
 document.addEventListener('pointerdown',e=>{
   if(!TCH||!e.target.closest)return;const pr=e.target.closest('.pr');if(pr){e.preventDefault();return tDo(pr.dataset.a)}
-  if(V){const y=e.target.closest('.y0');if(!y||!vRun()||V.me.busy)return;e.preventDefault();const M=V.M,T=M.T[0];tTap(e,y,V.t,{C:M.C,RW:M.RW,py:M.PY,items:T.items.filter(i=>!i.by&&!i.lock),carry:V.me.carry,occ:()=>V_.occ(M,T)})}
+  if(V){const w=e.target.closest('.mbelt');if(w&&vRun()&&!V.me.busy){e.preventDefault();const M=V.M,x=(e.clientX-w.getBoundingClientRect().left)/V.t;let b=null,bd=.95;(M.B||[]).forEach(i=>{const d=Math.abs(i.x-x);if(zOn(M,i)&&d<bd){bd=d;b=i}});TC.g=b&&!V.me.carry&&!V.me.zp?{t:'zget',i:b}:{t:'go',x:clamp(x,.5,M.C-.5),y:1.5};return}
+    const y=e.target.closest('.y0');if(!y||!vRun()||V.me.busy)return;e.preventDefault();const M=V.M,T=M.T[0];tTap(e,y,V.t,{C:M.C,RW:M.RW,py:M.PY,items:T.items.filter(i=>!i.by&&!i.lock&&!(T.mg&&i.belt)),carry:V.me.carry,occ:()=>V_.occ(M,T)})}
   else if(e.target.closest('#yard')&&run()&&!paused){e.preventDefault();tTap(e,yard,t,{C,RW,py:S.endless?PY():-1,items:S.items,carry:S.carry,occ:occSet})}
 });
 /* ---- 스틱과 버튼 ---- */
@@ -732,7 +747,7 @@ const hud=()=>{$('#hi').textContent=pad(G.hi,6);hearts()};
 function setSteps(){cntCls();if(S.endless){$('#steps').innerHTML='';$('#ph').textContent='ENDLESS LV'+(S.lvl+1);return}$('#steps').innerHTML=CFG.map((_,i)=>`<b class="st ${i<S.r?'dn':i===S.r?'cu':''}">${i+1}</b>`).join('<i class="ln"></i>');$('#ph').textContent=({easy:'EASY',normal:'NORMAL',hard:'HARD'}[G.mode])+' '+({sort:'SORT',open:'OPEN',count:'CALC',eval:'VALUE'}[S.ph]||'')}
 function say(s){clearInterval(tt);let i=0;const el=$('#tip');el.firstChild&&(el.firstChild.nodeValue='');el.textContent='';lastSay=s;s=KT(s);tt=setInterval(()=>{el.textContent=s.slice(0,++i);if(i>=s.length)clearInterval(tt)},22)}
 const ZT=2400; // 합이 0일 때 안내가 떠 있는 시간(1000 = 1초)
-function toast(s,c,dy,ms){const e=document.createElement('div');e.className='toast';e.textContent=s;e.style.color=c||'#FFEC27';if(dy)e.style.top=`calc(38% + ${dy}px)`;if(ms)e.style.animationDuration=ms+'ms';$('#fac').appendChild(e);setTimeout(()=>e.remove(),ms||1300)}
+function toast(s,c,dy,ms){const e=document.createElement('div');e.className='toast'+(/^합이 0/.test(s)?' zero':'');e.textContent=s;e.style.color=c||'#FFEC27';if(dy)e.style.top=`calc(38% + ${dy}px)`;if(ms)e.style.animationDuration=ms+'ms';$('#fac').appendChild(e);setTimeout(()=>e.remove(),ms||1300)}
 function addScore(n){G.score+=n;toast('+'+n,'#FFEC27');if(G.score>G.hi){G.hi=G.score;saveHi();$('#hi').textContent=pad(G.hi,6)}}
 function lose(msg){G.lives=Math.max(0,G.lives-1);hearts();toast(msg+' LIFE -1','#FF004D');if(!G.lives)setTimeout(gameOver,700)}
 
@@ -1436,7 +1451,7 @@ function lacking(ords,stock,items){
   return Object.keys(need).filter(k=>need[k]>(stock[k]||0)+items.reduce((s,i)=>s+(i.k===k?i.n||1:0),0));
 }
 function vMatch(n,lv,seed,human=true){
-  const M={n,lv,human,C:VC.c[n],RW:VC.rw,el:0,pic:1,seq:vSeq(seed),ev:()=>{},end:null};M.PY=Math.floor(M.RW/2);
+  const M={n,lv,human,C:VC.c[n],RW:VC.rw,el:0,pic:1,seq:vSeq(seed),ev:()=>{},end:null,zb:{},zc:{},zp:0,zl:-1};M.claim=(a,b)=>zGive(M,a,b);M.PY=Math.floor(M.RW/2);
   M.T=[0,1].map(id=>{
     const T={id,okd:[],done:0,ship:0,over:false,items:[],stock:{},tm:{},inv:{calc:0,ion:0,lift:0},ords:[],due:[...VC.due],oi:0,bi:0,sp:2,w:0,left:VC.wave[n](0).size,rest:0,score:0,dm:1,dh:1};KS.forEach(k=>{T.stock[k]=0;T.tm[k]=[]});
     T.A=Array.from({length:n},(_,i)=>({T,i,x:M.C/2+(i-(n-1)/2)*2,y:M.RW-1.5,vx:0,vy:0,ax:0,ay:0,face:[0,-1],flip:0,carry:null,busy:0,boost:0,ai:human&&!id&&!i?null:{...AIL[lv],wait:.3+i*.4,job:null}}));
@@ -1446,7 +1461,7 @@ function vMatch(n,lv,seed,human=true){
 const V_={
   floor:T=>T.items.filter(i=>!i.by&&!i.belt),
   occ(M,T){const o=new Set();V_.floor(T).forEach(i=>{const l=Math.round(i.x-i.w/2);for(let k=0;k<i.w;k++)o.add((l+k)+','+Math.floor(i.y))});o.add((M.C-1)+','+M.PY);o.add((M.C-1)+','+(M.PY+1));return o},
-  tgt:(T,a,p=()=>1)=>aim(T.items,a.x,a.y,a.face,i=>!i.by&&!i.lock&&p(i)),
+  tgt:(T,a,p=()=>1)=>aim(T.items,a.x,a.y,a.face,i=>!i.by&&!i.lock&&!(T.mg&&i.belt)&&p(i)),
   groups(T){const fl=V_.floor(T).filter(i=>!i.big&&!i.pk),seen=new Set(),gs=[];fl.forEach(i=>{if(seen.has(i))return;seen.add(i);const q=[i],g=[];while(q.length){const a=q.pop();g.push(a);fl.forEach(b=>{if(!seen.has(b)&&Math.abs(a.x-b.x)+Math.abs(a.y-b.y)<1.1){seen.add(b);q.push(b)}})}gs.push(g)});return gs},
   pure:g=>g.every(i=>i.k===g[0].k),
   nearPort:(M,a)=>Math.hypot(Math.max(0,Math.abs(a.x-(M.C-.5))-.5),Math.max(0,Math.abs(a.y-(M.PY+1))-1))<=1,
@@ -1470,6 +1485,54 @@ const V_={
       if(ok){out.forEach(([i,x,y])=>{i.x=x+.5;i.y=y+.5});T.dm=1;return null}}
     return '바닥이 너무 꽉 찼어요!'},
 };
+/* ======================================================================
+   벨트 합체: 정해진 때에 두 벨트가 넓은 벨트 하나로 붙는다(대전만). 상자는 먼저 집는 사람이 가져간다.
+   - 합체하는 동안 두 팀의 원래 벨트는 멈추고 가려진다. 끝나면 그 자리에서 다시 흐른다.
+   - 상자 자리는 경기 시각(M.el)으로만 정해지므로 모든 기기에서 같다. 끝까지 아무도 안 집은 상자는 사라진다.
+   - 온라인: 상자 목록은 p/zb번호, 누가 집었는지는 p/z번호_순서 에 먼저 쓴 사람이 임자(transaction). 보안 규칙은 p 그대로 쓴다(글자 40자까지).
+   ====================================================================== */
+const MG={at:[120,240],warn:3,len:25,v:2.4,gap:{1:1.1,2:.9},big:1.35,suck:1.1}; // 합체하는 때(경기 시작 뒤 초), 예고, 길이, 빠르기(칸/초, 원래 벨트는 1.8), 상자 간격(초), 상자 크기(칸), 컨테이너로 드나드는 시간(초)
+const zNum=n=>Math.min(24,Math.floor((MG.len-4)/MG.gap[n]));
+/* 상자 하나를 글자 하나로: 종류 7가지 x 계수 -6~6 */
+const zEnc=l=>l.map(b=>String.fromCharCode(40+KS.indexOf(b.k)*12+(b.c<0?b.c+6:b.c+5))).join(''),zDec=s=>[...s].map(h=>{const v=h.charCodeAt(0)-40,c=v%12;return {k:KS[v/12|0],c:c<6?c-6:c-5}});
+/* 두 팀의 주문에 모자란 종류로 채운다. 넷에 하나는 아무 종류나 */
+function zMake(M){
+  const pool=[],r=n=>Math.random()*n|0,all=[...new Set(M.T.flatMap(T=>T.ords.map(o=>o.k)))];
+  M.T.forEach(T=>T.ords.forEach(o=>{for(let i=T.stock[o.k];i<o.need;i++)pool.push(o.k)}));if(!pool.length)pool.push(...(all.length?all:KS.slice(0,4)));
+  return zEnc(Array.from({length:zNum(M.n)},()=>({k:Math.random()<.25?KS[r(4)]:pool[r(pool.length)],c:(1+r(6))*(Math.random()<.35?-1:1)})));
+}
+function zStep(M){
+  const n=MG.at.findIndex(a=>M.el>=a-MG.warn&&M.el<a+MG.len),ph=n<0||M.T.some(T=>T.over)?0:M.el<MG.at[n]?1:2;
+  /* zx: 벨트 위 상자를 컨테이너 쪽으로 몇 칸 끌어다 그릴지. 상자의 진짜 자리는 그대로라 끝나면 제자리로 돌아온다 */
+  let zx=0;if(!M.T.some(T=>T.over))MG.at.forEach(a=>{const i=(M.el-a)/MG.suck+1,o=1-(M.el-a-MG.len)/MG.suck,u=i>0&&i<1?i:o>0&&o<=1?o:0;if(u){zx=u*u*M.C;M.zd=i<1?1:-1}});M.zx=zx;
+  M.T.forEach(T=>T.mg=ph===2||zx>0);if(ph!==M.zp){M.zp=ph;M.T.forEach(T=>T.dm=1)}if(!ph)return;
+  M.zn=n;if(!M.zb[n]&&!M.net)M.zb[n]=zMake(M);
+  if(M.zb[n]&&M.zl!==n){M.zl=n;M.B=zDec(M.zb[n]).map((b,j)=>({...b,fr:0,w:1,z:1,y:.5,key:n+'_'+j,born:MG.at[n]+j*MG.gap[M.n],x:-9}))}
+  if(M.zl===n)M.B.forEach(b=>{if(b.gone)return;b.x=1.85+(M.el-b.born)*MG.v;if(!b.pend&&(M.zc[b.key]!==undefined||b.x>M.C-1.6))b.gone=1});
+}
+const zOn=(M,b)=>M.zp===2&&M.zl===M.zn&&!b.gone&&!b.pend&&M.el>=b.born;
+const zTgt=(M,a)=>{if(M.zp!==2||a.carry||a.zp||a.y>=2||a.face[1]===1)return null;let r=null,bd=.9;(M.B||[]).forEach(b=>{const d=Math.abs(b.x-a.x);if(zOn(M,b)&&d<bd){bd=d;r=b}});return r};
+/* 임자가 정해진 상자를 그 팀의 상자로 만들어 손에 쥐여 준다 */
+const zGive=(M,a,b)=>{b.gone=1;b.pend=a.zp=null;if(a.carry)return;const i=V_.add(a.T,{k:b.k,c:b.c,fr:0,x:a.x,y:a.y,mv:1});i.by=a;a.carry=i};
+/* ---- 화면 ---- */
+function zDraw(){
+  const M=V.M,ph=M.zp||0,t=V.t,m=v$('.vmap'),me=V.me;
+  if(V.zp!==ph){V.zp=ph;m.querySelectorAll('.zz').forEach(e=>e.remove());m.querySelectorAll('.mb1').forEach(e=>e.remove());(M.B||[]).forEach(b=>b.el=null);
+    if(ph===1)m.insertAdjacentHTML('beforeend',`<div class="zz redy"></div><i class="zz lamp" style="left:calc(var(--t)*1.2)"></i><i class="zz lamp" style="right:8px"></i><div class="zz bnr">벨트 합체!<small></small></div>`);
+    if(ph===2)m.insertAdjacentHTML('beforeend',`<div class="zz mbelt"><div class="rl"></div><div class="rl" style="top:auto;bottom:0"></div><div class="mctn">합체<br>벨트</div></div><div class="zz tmr"></div>`)}
+  const zc=M.zx>0?(M.zd>0?1:2):0;if(V.zc!==zc){V.zc=zc;m.classList.toggle('zin',zc===1);m.classList.toggle('zout',zc===2)}
+  const put=(e,s)=>{if(e.textContent!==s)e.textContent=s};
+  if(ph===1)put(m.querySelector('.bnr small'),Math.max(1,Math.ceil(MG.at[M.zn]-M.el))+'초 뒤 벨트가 하나가 돼요');
+  if(ph===2)put(m.querySelector('.tmr'),String(Math.max(0,Math.ceil(MG.at[M.zn]+MG.len-M.el))));
+  /* 대표가 아닌 팀원: 대표가 만든 상자가 도착하면 임시 상자를 치운다 */
+  if(me.zp&&me.zp.gone&&(me.carry||performance.now()-me.zt>2500))me.zp=null;
+  const z=!V.modal&&!M.end&&!M.T[0].over?zTgt(M,me):null;
+  (M.B||[]).forEach(b=>{const h=b.pend||(me.zp===b?me:null),on=h||(ph===2&&zOn(M,b));if(!on){if(b.el){b.el.remove();b.el=null}return}
+    if(!b.el||!b.el.isConnected){const e=document.createElement('div');e.className='it mb1';e.style.width=e.style.height=MG.big*t+'px';e.innerHTML=`<div class="cd" style="${cv(b.k)}"><b>${lt(b.k,b.c)}</b></div>`;m.appendChild(e);b.el=e;b.ft=0}
+    if(b.ft!==t){b.ft=t;b.el.style.width=b.el.style.height=MG.big*t+'px';fitB(b,t*MG.big,false)}
+    const x=h?h.x+.1:b.x,y=h?(h.T.id?M.RW-h.y:M.RW+h.y)-.62:M.RW;b.el.style.transform=`translate(${Math.round((x-MG.big/2)*t)}px,${Math.round((y-MG.big/2)*t)}px)${h?` scale(${.74/MG.big})`:''}`;b.el.classList.toggle('cy',!!h);b.el.classList.toggle('tg',b===z||!!TC.g&&TC.g.i===b)});
+  return z;
+}
 function vMove(M,a,dt){
   if(a.busy)a.ax=a.ay=0;if(a.boost>0)a.boost-=dt;
   const m=Math.hypot(a.ax,a.ay)||1,ax=a.ax/Math.max(1,m),ay=a.ay/Math.max(1,m);
@@ -1481,24 +1544,22 @@ function vMove(M,a,dt){
 function vLerp(a,dt){const k=Math.min(1,dt*11),dx=(a.tx-a.x)*k,dy=(a.ty-a.y)*k;a.x+=dx;a.y+=dy;a.vx=dx/dt;a.vy=dy/dt;if(Math.hypot(dx,dy)>.004)a.face=Math.abs(dx)>Math.abs(dy)?[Math.sign(dx),0]:[0,Math.sign(dy)];if(a.fl!==undefined)a.flip=!!a.fl;a.busy=a.bz||0}
 function vMirror(M,T,dt){T.ords.forEach(o=>o.t=o.te-M.el);T.A.forEach(a=>a===M.me?vMove(M,a,dt):vLerp(a,dt))}
 function vStep(M,dt){
-  if(M.end)return;M.el+=dt;if(M.el>=FADE_V)M.pic=0;
+  if(M.end)return;M.el+=dt;if(M.el>=FADE_V)M.pic=0;zStep(M);
   M.T.forEach(T=>{
     if(T.over)return;
     /* 레일 */
-    let prev=null;T.items.filter(i=>i.belt&&!i.by).sort((a,b)=>b.x-a.x).forEach(i=>{const lim=prev?prev.x-(prev.w+i.w)/2-.02:M.C-i.w/2;i.x=Math.max(i.x,Math.min(i.x+1.8*dt,lim));prev=i});
+    let prev=null;if(!T.mg)T.items.filter(i=>i.belt&&!i.by).sort((a,b)=>b.x-a.x).forEach(i=>{const lim=prev?prev.x-(prev.w+i.w)/2-.02:M.C-i.w/2;i.x=Math.max(i.x,Math.min(i.x+1.8*dt,lim));prev=i});
     if(T.rem)return vMirror(M,T,dt);
-    const wv=()=>Math.min(T.w,Math.floor(M.el/30)),W=VC.wave[M.n](wv()),load=T.items.reduce((q,i)=>q+(i.belt&&!i.by?i.w:0),0);
+    if(!T.mg){const wv=()=>Math.min(T.w,Math.floor(M.el/30)),W=VC.wave[M.n](wv()),load=T.items.reduce((q,i)=>q+(i.belt&&!i.by?i.w:0),0);
     if(T.rest>0){if(load<2)T.rest=Math.min(T.rest,load?2:.6);T.rest-=dt;if(T.rest<=0&&load>W.cap/2&&T.more>0){T.rest=.5;T.more-=.5}else if(T.rest<=0){T.w++;T.left=VC.wave[M.n](wv()).size;T.sp=9}}
     else if(!T.left){T.rest=W.rest;T.more=Math.max(0,15-4*T.w);}
     T.sp+=dt;const nx=M.seq.box(T.bi),w=nx.big?2:1;
-    if(T.left&&T.rest<=0&&T.sp>=(load<2?Math.min(1.1,W.gap):load>W.cap*.55?W.gap*1.7:W.gap)&&load+w<=W.cap&&!T.items.some(i=>i.belt&&!i.by&&i.x-i.w/2<.55+w)){T.sp=0;T.left--;T.bi++;V_.add(T,{...nx,si:T.bi-1,x:.5+w/2,y:.5,belt:true})}
+    if(T.left&&T.rest<=0&&T.sp>=(load<2?Math.min(1.1,W.gap):load>W.cap*.55?W.gap*1.7:W.gap)&&load+w<=W.cap&&!T.items.some(i=>i.belt&&!i.by&&i.x-i.w/2<.55+w)){T.sp=0;T.left--;T.bi++;V_.add(T,{...nx,si:T.bi-1,x:.5+w/2,y:.5,belt:true})}}
     /* 주문: 하나를 끝내면 곧바로 다음 것이 온다 */
     T.due=T.due.filter(d=>{if(M.el<d)return true;const o=M.seq.order(T.oi++);T.ords.push({...o,t:o.tm,id:T.oi});T.dh=1;return false});V_.fill(M,T);
     T.ords.forEach(o=>{o.t-=dt;if(o.t<=0&&!T.over){o.dead=1;T.due.push(M.el+VLATE);T.dh=1;V_.miss(M,T,'주문 실패')}});T.ords=T.ords.filter(o=>!o.dead);
     T.A.forEach(a=>{if(T.over)return;if(a.rem)return vLerp(a,dt);if(a.ai)vThink(M,a,dt);vMove(M,a,dt)});
   });
-  /* 컴퓨터는 절반이 지났는데 주문이 5개 넘게 뒤지면 기권한다 */
-  if(M.human&&!M.T[1].over&&!M.T[0].over&&M.el>VC.time/2&&M.T[0].done-M.T[1].done>=5){vGive(M.T[1]);M.ask=1}
   if(M.el>=VC.time&&!M.net)vEnd(M,'time');
 }
 const vGive=T=>{T.gave=T.over=true;T.dh=1;T.A.forEach(a=>{a.ax=a.ay=a.vx=a.vy=0;a.busy=0;if(a.ai)a.ai.job=null});T.items.forEach(i=>i.lock=null)};
@@ -1508,11 +1569,12 @@ function vThink(M,a,dt){
   const T=a.T,A=a.ai;a.ax=a.ay=0;
   const go=(x,y,r)=>{const dx=x-a.x,dy=y-a.y,d=Math.hypot(dx,dy);if(d<=r)return true;a.ax=dx/d;a.ay=dy/d;return false};
   const free=()=>{a.busy=0;A.job=null};
-  if(A.wait>0){A.wait-=dt;return}
+  if(a.zp)return;if(A.wait>0){A.wait-=dt;return}
   let J=A.job;
   if(!J){J=A.job=vPlan(M,a);if(!J){A.wait=.25;return}}
   if(J.t==='idle'){if(go(J.x,J.y,.4)){A.job=null;A.wait=.3}else if((J.s-=dt)<0)A.job=null;return}
-  if(J.t==='get'){const i=J.i;if(i.gone||i.by||i.lock||a.carry)return free();if(go(i.x+(i.belt?.25:0),Math.max(1.5,i.y),i.belt?.35:.7)){V_.pick(M,T,a,i);A.wait=A.react;A.job=null}return}
+  if(J.t==='zget'){if(!zOn(M,J.i)||a.carry)return free();if(go(J.i.x+.45,1.5,.6)){M.claim(a,J.i);A.wait=A.react;A.job=null}return}
+  if(J.t==='get'){const i=J.i;if(i.gone||i.by||i.lock||a.carry||T.mg&&i.belt)return free();if(go(i.x+(i.belt?.25:0),Math.max(1.5,i.y),i.belt?.35:.7)){V_.pick(M,T,a,i);A.wait=A.react;A.job=null}return}
   if(J.t==='put'){if(!a.carry)return free();const w=a.carry.w,o=V_.occ(M,T);for(let k=0;k<w;k++)if(o.has((J.q[0]+k)+','+J.q[1]))return free();if(go(J.q[0]+w/2,Math.max(1.5,J.q[1]+.5),.9)){V_.drop(M,T,a,J.q);A.wait=A.react;A.job=null}return}
   if(J.t==='ship'){if(!a.carry)return free();if(go(M.C-1.3,M.PY+1,.5)&&V_.nearPort(M,a)){V_.ship(M,T,a);A.wait=A.react;A.job=null}return}
   /* 계산: 다가가서 묶음(또는 큰 상자)을 맡고, 계산하는 동안 멈춘다 */
@@ -1551,7 +1613,8 @@ function vPlan(M,a){
     if(p&&n>1){if(s&&n>=s)opt.push([85+urg(k)-D(near.x,near.y),{t:'pack',i:near}]);else if(n>=5||full&&n>=3)opt.push([60-D(near.x,near.y),{t:'pack',i:near}])}
     if(!p){const m=g.filter(i=>(i.mv||0)<4).sort((u,v)=>g.filter(i=>i.k===u.k).length-g.filter(i=>i.k===v.k).length)[0];if(m)opt.push([58-D(m.x,m.y),{t:'get',i:m}])}
     else if(n===1&&(near.mv||0)<3&&gs.some(h=>h!==g&&V_.pure(h)&&h[0].k===k&&h.length>=n))opt.push([46-D(near.x,near.y),{t:'get',i:near}])});
-  T.items.forEach(i=>{if(!i.belt||i.by||i.lock||own(i))return;const s=i.big||i.item?0:short(i.k);opt.push([(i.item?50:i.big?40:s?50+urg(i.k)/2:40)-D(i.x,1.5),{t:'get',i}])});
+  if(T.mg&&M.B)M.B.forEach(i=>{if(!zOn(M,i)||own(i)||i.x>M.C-4)return;const s=short(i.k);opt.push([(s?57+urg(i.k)/2:42)-D(i.x+2,1.5),{t:'zget',i}])});
+  T.items.forEach(i=>{if(!i.belt||T.mg||i.by||i.lock||own(i))return;const s=i.big||i.item?0:short(i.k);opt.push([(i.item?50:i.big?40:s?50+urg(i.k)/2:40)-D(i.x,1.5),{t:'get',i}])});
   opt.sort((u,v)=>v[0]-u[0]);
   return opt.length?opt[0][1]:{t:'idle',x:M.C*.6+a.i*2,y:2.5,s:2};
 }
@@ -1566,7 +1629,7 @@ function vBoot(M,me,who,net){
   vs.innerHTML=`<div class="vtop"><span id="tp0"></span><b class="px" id="tpc"></b><span id="tp1" style="text-align:right"></span></div><div class="vinfo">${team(1,n>1?'상대 팀':'상대')}<div class="vclk"><b>5:00</b><button class="mini kk" id="vq">기권</button></div>${team(0,n>1?'우리 팀':'나')}<section class="sec sfr"><h3>냉장창고</h3><div class="vk"></div></section><section class="sec so"><h3>주문</h3><div class="vo" id="myo"></div></section></div><div class="vmap">${[1,0].map(id=>`<div class="vy y${id}"><div class="mks"></div><div class="belt"></div><div class="ctn">${id?'상대':'우리'}</div><div class="port"><span>출하구</span></div>${id?'':'<div class="gh" hidden></div><div class="pr" hidden></div>'}</div>`).join('')}<div class="vov" hidden></div></div><div class="vside"><section class="sec si"><h3>아이템</h3><div class="vi"></div></section><div class="vcalc" hidden></div><div class="vmsg"></div><button class="mini kk vq2" id="vq2">기권</button><div class="vkeys"><p><b>방향키</b>이동</p><p><b>SPACE</b>집기/놓기</p><p><b>E</b>묶기</p><p><b>Q</b>큰 상자 열기</p><p><b>1 2 3</b>아이템</p></div></div>`;
   M.T.forEach(T=>{T.y=v$('.y'+T.id);T.mk=T.y.querySelector('.mks');T.els=[];T.box=v$('.v'+T.id);
     T.A.forEach(a=>{const e=document.createElement('div');e.className='me';e.innerHTML=`<span class="nm nk">${esc(who(a))}</span><span class="bb">계산중...</span><span class="sw"><span class="bob"><i class="sp s-w${T.id?'2':a===V.me?'':'3'} face"></i></span></span><i class="sp s-c clip"></i>`;T.y.appendChild(e);a.el=e;a.fc=e.querySelector('.face');a.nmEl=e.firstChild})});
-  M.ev=(T,s,c,ms)=>{if(V.net&&T.id&&!/주문|그림|합이/.test(s))return;const e=document.createElement('div');e.className='toast'+(T.id?' op':'');e.textContent=s;e.style.color=c;e.style.top=30+(T.tn=((T.tn||0)+1)%4)*9+'%';if(ms)e.style.animationDuration=ms+'ms';T.y.appendChild(e);setTimeout(()=>e.remove(),ms||1300)};
+  M.ev=(T,s,c,ms)=>{if(V.net&&T.id&&!/주문|그림|합이/.test(s))return;const e=document.createElement('div');if(/^합이 0/.test(s))ms=ZT;e.className='toast'+(T.id?' op':'')+(ms===ZT?' zero':'');e.textContent=s;e.style.color=c;e.style.top=30+(T.tn=((T.tn||0)+1)%4)*9+'%';if(ms)e.style.animationDuration=ms+'ms';T.y.appendChild(e);setTimeout(()=>e.remove(),ms||1300)};
   $('#vq').onclick=$('#vq2').onclick=e=>{e.target.blur();vLeave()};
   v$('.vi').onclick=e=>{const b=e.target.closest('button');if(b){b.blur();vItem(b.dataset.it)}};
   v$('.vcalc').addEventListener('click',vCalcClick);
@@ -1597,14 +1660,14 @@ function vDraw(){
   M.T.forEach(T=>{
     const Y=T.id?y=>RW-y:y=>y;
     T.els=T.els.filter(i=>{if(i.gone){i.el.remove();return false}return true});
-    T.items.forEach(i=>{if(!i.el)vEl(T,i);const c=i.by,x=c?c.x+.1:i.x,y=c?Y(c.y)-.62:Y(i.y);vSet(i,i.el,`translate(${Math.round((x-i.w/2)*t)}px,${Math.round((y-.5)*t)}px)${c?` scale(${i.big?.6:.74})`:''}`);if(!!i.cy!==!!c){i.cy=!!c;i.el.classList.toggle('cy',i.cy)}if(!!i.lk!==!!i.lock){i.lk=!!i.lock;i.el.classList.toggle('lk',i.lk)}});
+    T.items.forEach(i=>{if(!i.el)vEl(T,i);const c=i.by,x=c?c.x+.1:i.belt?(M.zp===2?1-i.w/2:M.zx?Math.max(Math.min(i.x,1-i.w/2),i.x-M.zx):i.x):i.x,y=c?Y(c.y)-.62:Y(i.y);vSet(i,i.el,`translate(${Math.round((x-i.w/2)*t)}px,${Math.round((y-.5)*t)}px)${c?` scale(${i.big?.6:.74})`:''}`);if(!!i.cy!==!!c){i.cy=!!c;i.el.classList.toggle('cy',i.cy)}if(!!i.lk!==!!i.lock){i.lk=!!i.lock;i.el.classList.toggle('lk',i.lk)}});
     T.A.forEach(a=>{vSet(a,a.el,`translate(${Math.round((a.x-.5)*t)}px,${Math.round((Y(a.y)-.5)*t)}px)`);const w=Math.hypot(a.vx,a.vy)>.6,s=(w?1:0)+(a.busy?2:0)+(a.flip?4:0)+(a.boost>0?8:0)+(Y(a.y)<1.6?16:0);if(s!==a.st){a.st=s;a.el.className='me'+(T.id||a===me?'':' t3')+(w?' walk':'')+(a.busy?' busy':'')+(a.boost>0?' bst':'')+(Y(a.y)<1.6?' lo':'');a.fc.style.transform=a.flip?'scaleX(-1)':''}});
     if(T.dm){T.dm=0;const gs=V_.groups(T),cell=(i,s,c)=>{const w=Math.round(s*t/2)*2;return `<div class="mk ${c}" style="width:${w}px;height:${w}px;transform:translate(${Math.round(i.x*t-w/2)}px,${Math.round(Y(i.y)*t-w/2)}px)"></div>`};
       T.mk.innerHTML=[['o',1.24],['f',1.06]].map(([c,s])=>gs.map(g=>{const p=V_.pure(g)?'ok':'bad';return g.map(i=>cell(i,s,c+' '+p)).join('')}).join('')).join('')}
-    if(T.over&&!T.ov){T.ov=1;T.y.classList.add('dead');const e=document.createElement('div');e.className='dm';e.innerHTML='<b>기권</b>';T.y.appendChild(e);}
+    if(T.over&&!T.ov){T.ov=1;if(T.id)$('#vq').textContent=$('#vq2').textContent='종료';T.y.classList.add('dead');const e=document.createElement('div');e.className='dm';e.innerHTML='<b>기권</b>';T.y.appendChild(e);}
   });
   /* 내 화면에만: 고른 상자, 놓을 자리, 안내 */
-  const tg=run&&!me.carry?TC.g&&TC.g.i&&!TC.g.i.gone&&TC.g.i||V_.tgt(my,me):null;if(V.tg!==tg){V.tg&&V.tg.el&&V.tg.el.classList.remove('tg');tg&&tg.el.classList.add('tg');V.tg=tg}
+  const zt=zDraw(),tg=run&&!me.carry&&!me.zp&&!zt&&!(TC.g&&TC.g.i&&TC.g.i.z)?TC.g&&TC.g.i&&!TC.g.i.gone&&TC.g.i||V_.tgt(my,me):null;if(V.tg!==tg){V.tg&&V.tg.el&&V.tg.el.classList.remove('tg');tg&&tg.el.classList.add('tg');V.tg=tg}
   const np=run&&me.carry&&me.carry.pk&&V_.nearPort(M,me),q=np?[M.C-1,M.PY]:run&&me.carry?TC.g&&TC.g.q||V_.dropTile(M,my,me):null,gh=v$('.gh');gh.hidden=!q;if(q)gh.style.cssText=`width:${(np?1:me.carry.w)*t}px;height:${(np?2:1)*t}px;transform:translate(${q[0]*t}px,${q[1]*t}px)`;
   let k='',tx='',bx=null,dn=0;if(np){k='SPACE';tx='출하';bx=[M.C-1,M.C,M.PY]}else if(tg){let u=tg;if(tg.belt&&!tg.item){u=V_.tgt(my,me,x=>!x.belt)||tg;dn=u!==tg}if(u.big&&!u.belt){k='Q';tx='열기'}else if(u.item){k='SPACE';tx='줍기'}else if(!u.belt&&!u.pk&&!u.big){if(my.gk!==u||V.gt!==my.items.length){my.gk=u;V.gt=my.items.length;my.gg=V_.groups(my).find(g=>g.includes(u))}const g=my.gg;if(g&&g.length>1&&V_.pure(g)){k='E';tx='계산하기';bx=[Math.min(...g.map(i=>i.x-.5)),Math.max(...g.map(i=>i.x+.5)),Math.min(...g.map(i=>i.y-.5)),Math.max(...g.map(i=>i.y+.5))]}}if(k&&!bx)bx=[u.x-u.w/2,u.x+u.w/2,u.y-.5,u.y+.5]}
   tLit(k,tx,!!me.carry);const pr=v$('.pr');pr.hidden=!k;if(k){if(pr.dataset.k!==k+tx+TCH){pr.dataset.k=k+tx+TCH;pr.dataset.a=k;pr.innerHTML=TCH?tx:`<b>${k}</b>${tx}`}const w=pr.offsetWidth,h=pr.offsetHeight;pr.style.transform=`translate(${Math.round(clamp((bx[0]+bx[1])/2*t-w/2,2,M.C*t-w-2))}px,${Math.round(dn?Math.min(bx[3]*t+8,M.RW*t-h-2):Math.max(2,bx[2]*t-6-h))}px)`}
@@ -1640,7 +1703,7 @@ function vAct(){
   if(i){
     if(i.pk&&V_.nearPort(M,a)){if(w){V_.rm(T,[i]);a.carry=null;delete T.map[i.id];vReq([i.id],'s',i.id)}else V_.ship(M,T,a)}
     else{const q=V_.dropTile(M,T,a);if(!q)return vMsg('놓을 자리가 없어요.');vPut(q)}
-  }else{const i=V_.tgt(T,a);if(i)vTake(i)}
+  }else{if(a.zp)return;const b=zTgt(M,a);if(b)return M.claim(a,b);const i=V_.tgt(T,a);if(i)vTake(i)}
 }
 function vPut(q){const M=V.M,T=M.T[0],i=V.me.carry;V_.drop(M,T,V.me,q);T.rem&&vReq([i.id],'d',i.id,q[0],q[1])}
 function vTake(i){const M=V.M,T=M.T[0],a=V.me;if(!T.rem)return V_.pick(M,T,a,i);if(!i.id)return;
@@ -1698,6 +1761,9 @@ function vKey(e){
 }
 function vLeave(){
   if(!V||V.done||V.M.ask||V.M.end)return;vClose();zero();const o=v$('.vov');o.hidden=false;
+  if(V.M.T[1].gave){ // 상대가 이미 기권했다: 승리는 정해졌으니 기권 대신 끝내기
+    o.innerHTML=`<div class="box"><h2 class="g">승리는 정해졌어요!</h2><p>${V.M.n>1?'끝내면 팀원도 함께 끝나요.':'지금 점수로 끝낼 수 있어요.'}</p><button class="go" id="vst">계속하기</button><button class="go" id="vex" style="background:#00E436">종료하기 (승리)</button><br><button class="mini kk" id="vct" style="margin-top:16px">${TCH?'키보드':'터치'} 조작으로 바꾸기</button></div>`;
+    $('#vst').onclick=()=>o.hidden=true;$('#vex').onclick=()=>{if(!V||V.M.end)return;o.hidden=true;V.net?V.net.choose('end'):vEnd(V.M,'quit')};$('#vct').onclick=()=>{o.hidden=true;setCtl(!TCH,1)};$('#vst').focus();return}
   o.innerHTML=`<div class="box"><h2 class="y">기권할까요?</h2><p>${V.net&&V.M.n>1?'팀원도 함께 눌러야 기권돼요.':'기권하면 상대가 이겨요.'}</p><button class="go" id="vst">계속하기</button><button class="go" id="vex" style="background:#FF77A8">기권하기</button><br><button class="mini kk" id="vct" style="margin-top:16px">${TCH?'키보드':'터치'} 조작으로 바꾸기</button></div>`;$('#vct').onclick=()=>{o.hidden=true;setCtl(!TCH,1)};
   $('#vst').onclick=()=>o.hidden=true;$('#vex').onclick=()=>{if(!V||V.M.end)return;o.hidden=true;if(V.net)return V.net.give();vGive(V.M.T[0]);vEnd(V.M,'quit')};$('#vst').focus();
 }
@@ -1920,13 +1986,20 @@ function netStart(R){
     else if(c==='u'){x.split('.').map(it).forEach(i=>{if(i&&i.lock===a)i.lock=null});a.busy=0}
     else if(c==='k'||c==='c'){const g=ids();a.busy=0;if(!g.every(mine)||g.length<2||!V_.pure(g))return;g.forEach(i=>i.lock=null);if(c==='c'){if(!T.inv.calc)return;T.inv.calc--}else T.score+=+y?20:50;T.dh=1;V_.pack(M,T,g,1)}
     else if(c==='o'){const b=it(x);a.busy=0;if(!mine(b)||!b.big)return;b.lock=null;T.score+=+y?50:100;T.dh=1;V_.open(M,T,b)}
+    else if(c==='z'){const b=(M.B||[]).find(b=>b.key===x);if(b&&!a.carry)zGive(M,a,b)}
     else if(c==='i'&&T.inv.ion){T.inv.ion--;T.dh=1}
     else if(c==='f'&&T.inv.lift&&!V_.lift(M,T)){T.inv.lift--;T.dh=1;M.ev(T,'지게차 출동!','#FFA300')}};
   M.T[0].A.forEach(a=>{if(a!==me)on('q/'+slotOf(a),'child_added',v=>{if(!X.lead)return;const s=v.val();v.ref.remove().catch(()=>{});if(a.rem&&!M.end)doReq(a,String(s))})});
   X.hold=hold;
+  /* ---- 벨트 합체: 상자 목록과 임자 ---- */
+  on('p','child_added',v=>{const k=v.key;if(k.startsWith('zb'))M.zb[+k.slice(2)]=String(v.val());else if(k[0]==='z')M.zc[k.slice(1)]=+v.val()});
+  const once1=(p,s)=>r.child(p).transaction(x=>x?undefined:s,undefined,false).then(t=>!!(t&&t.committed));
+  X.list=()=>{if(!M.zp||M.zb[M.zn]||!NET.on)return;const first=R.ld[0]===R.slot;if(!first&&M.el<MG.at[M.zn]-1||performance.now()-(X.zt||-9e3)<1500)return;X.zt=performance.now();once1('p/zb'+M.zn,zMake(M)).catch(()=>{})};
+  M.claim=(a,b)=>{if(!NET.on||a.zp)return;b.pend=a;a.zp=b;a.zt=performance.now();once1('p/z'+b.key,String(slotOf(a))).then(ok=>{if(M.end)return;if(!ok){b.gone=1;b.pend=a.zp=null;if(a===me&&V)vMsg((M.zc[b.key]/n|0)===side?'팀원이 먼저!':'상대가 먼저!');return}
+    if(!M.T[0].rem)return zGive(M,a,b);b.gone=1;b.pend=null;a.zt=performance.now();X.req('z',b.key)}).catch(()=>{b.pend=a.zp=null})};
   /* ---- 기권과 끊김 ---- */
   on('ad','value',v=>X.ad=v.val()||0);
-  on('ch','value',v=>{const c=v.val();if(!c||M.end||!M.ask)return;v$('.vov').hidden=true;M.ask=0;if(c==='end')vEnd(M,'quit')});
+  on('ch','value',v=>{const c=v.val();if(!c||M.end||!M.ask&&!(c==='end'&&M.T[1].gave))return;v$('.vov').hidden=true;M.ask=0;if(c==='end')vEnd(M,'quit')});
   const humans=s=>[0,1].slice(0,n).map(k=>s*n+k).filter(who);
   const chkGive=()=>{if(M.end||!V)return;[side,1-side].forEach((s,id)=>{const T=M.T[id],h=humans(s),on=h.filter(live),gone=!h.length||(!on.length&&h.every(i=>NET.now()-who(i).off>AWAY*1000)),all=on.length&&on.every(i=>X.gv&&X.gv[i]);
       if((gone||all||h.length&&h.every(i=>X.gv&&X.gv[i]))&&!T.over){if(id&&gone&&NET.on)h.forEach(i=>r.child('gv/'+i).set(1).catch(()=>{}));vGive(T);if(id)M.ask=1;else vEnd(M,'quit')}});
@@ -1936,7 +2009,7 @@ function netStart(R){
   X.choose=c=>{const u={ch:c};if(c==='go')u.ad=Math.round(NET.now()-GO.at-M.el*1000);r.update(u).catch(()=>{})};
   /* ---- 매 프레임 ---- */
   X.pre=()=>(GO.at-NET.now())/1000;X.target=()=>(NET.now()-GO.at-X.ad)/1000;
-  X.tick=dt=>{
+  X.tick=dt=>{X.list();
     if((X.last+=dt)>=SEND){X.last=0;flush()}
     if((X.c1=(X.c1||0)+dt)>1){X.c1=0;X.roles();chkGive()}
     const t=performance.now();for(const id in X.wait)if(X.wait[id]<t){delete X.wait[id];if(M.T[0].rem)apply(M.T[0],id,M.T[0].srv[id]??null)}
