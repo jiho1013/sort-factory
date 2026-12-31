@@ -412,6 +412,10 @@ body{background:var(--dk)}body::before{content:"";position:fixed;inset:0;z-index
 @media (max-height:639px){.tch .land.low .so .vo{gap:6px}.tch .land.low .so .sls b{min-width:21px;font-size:14px;padding:3px 1px}.tch.tl .kp,.tch .land .kp{grid-auto-rows:44px;gap:8px}#tc{--jz:132px}.tl #ep .eprow:nth-child(3){bottom:190px}}
 /* 완료 도장 */
 .ord.okd{position:relative;animation:none!important}.ord.okd .ob{visibility:hidden}.stp{position:absolute;right:7px;bottom:5px;transform:rotate(-5deg);font:normal 18px/1 'Do Hyeon','Apple SD Gothic Neo',sans-serif;color:#FFF1E8;background:#FF004D;border:2px solid #7E2553;padding:2px 7px 3px;white-space:nowrap}.tp .stp,.port_ .stp{font-size:16px;padding:1px 6px 2px}.os.okd{color:#008751}
+/* 말풍선에 계산기 함께 */
+.pr b.c2{background:#29ADFF;margin-left:5px}.tch .pr{padding:0}.tch .pr>span{padding:9px 12px 10px}.tch .pr.two{background:none;box-shadow:none;gap:9px}.tch .pr.two>span{background:#00E436;box-shadow:0 0 0 3px #000}.tch .pr.two>.c2{background:#29ADFF}
+/* 지수 */
+.p2{font-style:normal;font-size:1.35em;line-height:0;vertical-align:.04em;margin-left:.02em}
 /* 나가기 버튼은 빨강 */
 .go.out{background:#FF004D;color:#FFF1E8;text-shadow:2px 2px 0 #7E2553}
 /* 조작 바꾸기 화면 */
@@ -615,12 +619,14 @@ const cs=(c,fr)=>Number.isInteger(c)?ns(c):fr?(c<0?'-':'')+Math.round(Math.abs(c
 const lt=(k,c,fr)=>k==='n'?cs(c,fr):(Math.abs(c)===1?(c<0?'-':''):cs(c,fr))+K[k].n;
 const picOn=()=>V?V.M.pic:!S||S.pic;
 const cv=k=>shade(picOn()?K[k].c:'#83769C');
-const pl=(k,txt)=>`<span class="t" style="${cv(k)}">${picOn()?`<i class="sp s-${k}"></i>`:''}${txt}</span>`;
+const pl=(k,txt)=>`<span class="t" style="${cv(k)}">${picOn()?`<i class="sp s-${k}"></i>`:''}<span>${p2(txt)}</span></span>`;
 const pill=(k,c,fr)=>pl(k,c<0?`(${lt(k,c,fr)})`:lt(k,c,fr));
 const sum=l=>l.reduce((x,i)=>x+i.c,0);
 const occSet=()=>{const o=new Set();floorItems().forEach(i=>{const l=Math.round(i.x-i.w/2);for(let k=0;k<i.w;k++)o.add((l+k)+','+Math.floor(i.y))});if(S.endless)portTiles().forEach(q=>o.add(q));return o};
 /* 상자 글씨 크기: 폭에 맞춰 작아진 식은 위아래로 조금(최대 STR배) 늘려 읽기 쉽게 한다 */
-const STR=1.35,mw=x=>[...x].reduce((q,c)=>q+(c==='-'||c==='²'?.66:c==='a'?.935:.91),0);
+/* 지수 ²: 글자보다 크게 해서 a와 a²가 한눈에 구별되게 한다 */
+function p2(x){return String(x).replace(/²/g,'<i class="p2">²</i>')}
+const STR=1.35,mw=x=>[...x].reduce((q,c)=>q+(c==='-'?.66:c==='²'?.89:c==='a'?.935:.91),0);
 function fitB(i,t,pic){
   const b=i.el.querySelector('b');
   if(i.item){b.style.fontSize=Math.max(6,Math.floor(Math.min(t*(pic?.28:.4),(t-(t<32?8:12))/(ITEM[i.item].s.length*.88))))+'px';return}
@@ -700,9 +706,11 @@ function tTap(e,el,t,m){ // m: 칸 수, 상자, 든 상자, 막힌 칸
   let b=null,bd=.8;items.forEach(i=>{const d=Math.hypot(Math.max(0,Math.abs(i.x-x)-(i.w-1)/2),i.y-y);if(d<bd){bd=d;b=i}});
   TC.g=b?{t:b.big&&!b.belt?'open':'get',i:b}:go;
 }
-const tDo=k=>{TC.g=null;V?({SPACE:vAct,Q:vOpen,E:vPack})[k]():({SPACE:act,Q:qOpen,E:ePack})[k]()};
+const tDo=k=>{TC.g=null;V?({SPACE:vAct,Q:vOpen,E:vPack,C:()=>vItem('calc')})[k]():({SPACE:act,Q:qOpen,E:ePack,C:()=>useItem('calc')})[k]()};
+/* 상자 옆 말풍선. 계산할 무더기인데 계산기(cn개)가 있으면 옆에 함께 띄운다 */
+function prFill(el,k,tx,cn){el.classList.toggle('two',!!cn);el.innerHTML=TCH?`<span data-a="${k}">${tx}</span>${cn?`<span class="c2" data-a="C">계산기 ×${cn}</span>`:''}`:`<b>${k}</b>${tx}${cn?'<b class="c2">1</b>계산기':''}`}
 document.addEventListener('pointerdown',e=>{
-  if(!TCH||!e.target.closest)return;const pr=e.target.closest('.pr');if(pr){e.preventDefault();return tDo(pr.dataset.a)}
+  if(!TCH||!e.target.closest)return;const pr=e.target.closest('.pr');if(pr){e.preventDefault();/* 두 버튼 사이 틈을 눌러도 가까운 쪽이 눌린다 */const d=b=>{const r=b.getBoundingClientRect();return Math.abs(e.clientX-(r.left+r.width/2))-r.width/2};return tDo([...pr.children].sort((a,b)=>d(a)-d(b))[0].dataset.a)}
   if(V){const w=e.target.closest('.mbelt');if(w&&vRun()&&!V.me.busy){e.preventDefault();const M=V.M,x=(e.clientX-w.getBoundingClientRect().left)/V.t;let b=null,bd=.95;(M.B||[]).forEach(i=>{const d=Math.abs(i.x-x);if(zOn(M,i)&&d<bd){bd=d;b=i}});TC.g=b&&!V.me.carry&&!V.me.zp?{t:'zget',i:b}:{t:'go',x:clamp(x,.5,M.C-.5),y:1.5};return}
     const y=e.target.closest('.y0');if(!y||!vRun()||V.me.busy)return;e.preventDefault();const M=V.M,T=M.T[0];tTap(e,y,V.t,{C:M.C,RW:M.RW,py:M.PY,items:T.items.filter(i=>!i.by&&!i.lock&&!(T.mg&&i.belt)),carry:V.me.carry,occ:()=>V_.occ(M,T)})}
   else if(e.target.closest('#yard')&&run()&&!paused){e.preventDefault();tTap(e,yard,t,{C,RW,py:S.endless?PY():-1,items:S.items,carry:S.carry,occ:occSet})}
@@ -785,7 +793,7 @@ function newRound(r){
 }
 function newGame(){G.score=0;G.shown=0;G.lives=MAXL;$('#ov').hidden=true;$('#sc').textContent='000000';newRound(0)}
 function mkEl(it){
-  const el=document.createElement('div'),sm=x=>x;el.className='it nw'+(it.big?' big':'')+(it.pk?' pk':'')+(it.item?' itm':'');
+  const el=document.createElement('div'),sm=p2;el.className='it nw'+(it.big?' big':'')+(it.pk?' pk':'')+(it.item?' itm':'');
   el.innerHTML=it.big?`<div class="cd"><b>${sm(it.txt)}</b></div>`:it.item?`<div class="cd" style="--c:#00E436"><i class="sp s-${it.item}"></i><b>${ITEM[it.item].s}</b></div>`:`<div class="cd" style="${cv(it.k)}">${S.pic?`<i class="sp s-${it.k}"></i>`:''}<b>${sm(lt(it.k,it.c,it.fr))}</b>${it.pk?`<span class="cnt">${it.n}상자</span>`:''}</div>`;
   yard.appendChild(el);it.el=el;it.w=it.big?2:1;setFs(it);
 }
@@ -817,9 +825,9 @@ function prompt(tg){
       if(k&&!box)box=[tg.x-tg.w/2,tg.y-.5,tg.x+tg.w/2,tg.y+.5];
     }
   }
-  const el=$('#pr'),key=k?k+txt+TCH:'';tLit(k,txt,!!S.carry);
+  const el=$('#pr'),cn=k==='E'?S.inv.calc:0,key=k?k+txt+TCH+cn:'';tLit(k,txt,!!S.carry);
   if(!k){if(!el.hidden)el.hidden=true;return}
-  if(el.dataset.k!==key){el.dataset.k=key;el.dataset.a=k;el.innerHTML=TCH?txt:`<b>${k}</b>${txt}`}
+  if(el.dataset.k!==key){el.dataset.k=key;prFill(el,k,txt,cn)}
   el.hidden=false;
   const cx=(box[0]+box[2])/2*t,top=box[1]*t-6,w=el.offsetWidth,h=el.offsetHeight;
   el.style.transform=`translate(${Math.round(clamp(cx-w/2,2,C*t-w-2))}px,${Math.round(dn?Math.min(box[3]*t+8,RW*t-h-2):Math.max(2,top-h))}px)`;
@@ -941,7 +949,7 @@ function qOpen(){
 function openBig(b){
   b.tries=b.tries||0;
   say(b.ty==='div'?'괄호 안의 모든 항을 나눠요.':'괄호 앞의 수를 모든 항에 곱해요.');
-  openModal({ty:'big',b},`<div class="box"><p class="px sm" style="margin:0 0 6px;font-size:10px">OPEN!</p><div class="ex"><span class="t" style="--c:#FFA300;font-size:15px">${b.txt}</span></div><p style="margin:0">${b.ty==='div'?'나누면?':'괄호를 풀면?'}</p><div class="row o" id="rw">${b.terms.map((x,i)=>`<input type="number" step="1" id="bi${i}" aria-label="${K[x.k].n||'상수'}의 계수"><span class="vn">${K[x.k].n}</span>`).join('<span class="op">+</span>')}</div><div class="hint" id="ht"></div><button class="go" id="chk2">확인${EN}</button><button class="go" id="cl2" style="background:#83769C">나중에</button></div>`);
+  openModal({ty:'big',b},`<div class="box"><p class="px sm" style="margin:0 0 6px;font-size:10px">OPEN!</p><div class="ex"><span class="t" style="--c:#FFA300;font-size:15px"><span>${p2(b.txt)}</span></span></div><p style="margin:0">${b.ty==='div'?'나누면?':'괄호를 풀면?'}</p><div class="row o" id="rw">${b.terms.map((x,i)=>`<input type="number" step="1" id="bi${i}" aria-label="${K[x.k].n||'상수'}의 계수"><span class="vn">${p2(K[x.k].n)}</span>`).join('<span class="op">+</span>')}</div><div class="hint" id="ht"></div><button class="go" id="chk2">확인${EN}</button><button class="go" id="cl2" style="background:#83769C">나중에</button></div>`);
 }
 function checkBig(){
   const m=S.modal;if(!m||m.ty!=='big'||$('#chk2').disabled)return;
@@ -1025,7 +1033,7 @@ function ePack(){
   if(!run()||!S.endless)return;
   const r=groupNear();if(r.err)return hint(r.err);
   const g=r.g.slice().sort((a,b)=>a.y-b.y||a.x-b.x);
-  openModal({ty:'pack',g,tries:0},`<div class="box"><p class="px sm" style="margin:0 0 6px;font-size:10px">CALC</p><div class="ex">${g.map(i=>pill(i.k,i.c,i.fr)).join('<span class="op">+</span>')}</div><p style="margin:0">계수를 모두 더하면?</p><div class="row" id="rw"><button class="st2" data-d="-1" aria-label="줄이기">-</button><input type="number" step="1" aria-label="계수의 합"><button class="st2" data-d="1" aria-label="늘리기">+</button><span class="vn">${K[g[0].k].n}</span></div><div class="hint" id="ht"></div><button class="go" id="chk4">확인${EN}</button>${S.inv.calc?`<button class="go" id="ucalc" style="background:#29ADFF">계산기 ×${S.inv.calc}</button>`:''}<button class="go" id="cl2" style="background:#83769C">나중에</button></div>`);
+  openModal({ty:'pack',g,tries:0},`<div class="box"><p class="px sm" style="margin:0 0 6px;font-size:10px">CALC</p><div class="ex">${g.map(i=>pill(i.k,i.c,i.fr)).join('<span class="op">+</span>')}</div><p style="margin:0">계수를 모두 더하면?</p><div class="row" id="rw"><button class="st2" data-d="-1" aria-label="줄이기">-</button><input type="number" step="1" aria-label="계수의 합"><button class="st2" data-d="1" aria-label="늘리기">+</button><span class="vn">${p2(K[g[0].k].n)}</span></div><div class="hint" id="ht"></div><button class="go" id="chk4">확인${EN}</button>${S.inv.calc?`<button class="go" id="ucalc" style="background:#29ADFF">계산기 ×${S.inv.calc}</button>`:''}<button class="go" id="cl2" style="background:#83769C">나중에</button></div>`);
 }
 function checkPack(){
   const m=S.modal;if(!m||m.ty!=='pack'||$('#chk4').disabled)return;
@@ -1067,35 +1075,15 @@ function useCalc(g){
 function useLift(){
   const fl=floorItems(),loose=fl.filter(i=>!i.big&&!i.pk);
   if(loose.length<2){hint('정리할 상자가 별로 없어요.');return false}
-  const H=RW-1,base=new Set();
+  const base=new Set(portTiles());
   fl.filter(i=>!loose.includes(i)).forEach(i=>{const l=Math.round(i.x-i.w/2);for(let k=0;k<i.w;k++)base.add((l+k)+','+Math.floor(i.y))});
-  portTiles().forEach(q=>base.add(q));
-  const by={};loose.forEach(i=>(by[i.k]=by[i.k]||[]).push(i));
-  const lists=Object.values(by).sort((a,b)=>b.length-a.length);
-  const tryL=bands=>{
-    const occ=new Set(base),asg=[],bh=Math.floor((H-(bands-1))/bands),rows=[];
-    for(let b=0;b<bands;b++){const y0=1+b*(bh+1);rows.push([y0,y0+bh-1])}
-    let bi=0,col=0;
-    for(const L of lists){
-      let p=0;
-      while(p<L.length){
-        if(col>=C){bi++;col=0;if(bi>=bands)return null}
-        const [y0,y1]=rows[bi];
-        for(let y=y0;y<=y1&&p<L.length;y++)if(!occ.has(col+','+y)){occ.add(col+','+y);asg.push([L[p++],col,y])}
-        col++;
-      }
-      col++;
-    }
-    return asg;
-  };
-  const asg=tryL(1)||tryL(2)||tryL(3);
-  if(!asg){hint('바닥이 너무 꽉 차서 지게차가 못 들어가요!');return false}
+  const pl=liftPlan(C,RW,loose,base);if(pl.err){hint(pl.err);return false}const asg=pl.out;
   yard.classList.add('lifting');
   asg.forEach(([i,x,y])=>{i.x=x+.5;i.y=y+.5});
   const f=document.createElement('i'),fy=Math.round((RW/2-1)*t);f.className='sp s-lift fork';f.style.setProperty('--z',Math.max(2,Math.round(2*t/12)));yard.appendChild(f);
   const an=f.animate([{transform:`translate(${C*t}px,${fy}px)`},{transform:`translate(${-3*t}px,${fy}px)`}],{duration:800,easing:'steps(16)'});an.onfinish=()=>f.remove();
   setTimeout(()=>yard.classList.remove('lifting'),700);
-  toast('지게차 출동!','#FFA300',30);redraw();return true;
+  toast('지게차 출동! 2종류 정리','#FFA300',30);redraw();return true;
 }
 /* ---- 무한 모드: 싱글/멀티 고르기 ---- */
 function endlessMenu(){
@@ -1148,7 +1136,7 @@ function cmarks(){
   yard.querySelectorAll('.bd').forEach(e=>e.remove());
   S.piles.forEach(p=>{
     if(!p.done)return;const f=p.items[0],e=document.createElement('div');
-    e.className='bd';e.style.cssText=`${cv(p.k)};transform:translate(${Math.round((f.x-.5)*t)}px,${Math.round((f.y-.5)*t-t*.62)}px)`;e.textContent=lt(p.k,sum(p.items));
+    e.className='bd';e.style.cssText=`${cv(p.k)};transform:translate(${Math.round((f.x-.5)*t)}px,${Math.round((f.y-.5)*t-t*.62)}px)`;e.innerHTML=p2(lt(p.k,sum(p.items)));
     yard.appendChild(e);
   });
 }
@@ -1159,7 +1147,7 @@ function showPile(){
   S.walk={x:clamp(cx,.5,C-.5),y:wy};
   cmarks();
   const st=p.items.some(i=>!Number.isInteger(i.c))?.5:1,c=$('#clip');c.hidden=false;
-  c.innerHTML=`<div class="box"><p class="px sm" style="margin:0 0 6px;font-size:10px">CALC ${S.ci+1}/${S.piles.length}</p><div class="ex">${p.items.map(i=>pill(i.k,i.c,i.fr)).join('<span class="op">+</span>')}</div><p style="margin:0">계수를 모두 더하면?</p><div class="row" id="rw"><button class="st2" data-d="${-st}" aria-label="줄이기">-</button><input type="number" step="${st}" aria-label="계수의 합"><button class="st2" data-d="${st}" aria-label="늘리기">+</button><span class="vn">${K[p.k].n}</span></div><div class="hint" id="ht"></div><button class="go" id="chk">확인${EN}</button></div>`;
+  c.innerHTML=`<div class="box"><p class="px sm" style="margin:0 0 6px;font-size:10px">CALC ${S.ci+1}/${S.piles.length}</p><div class="ex">${p.items.map(i=>pill(i.k,i.c,i.fr)).join('<span class="op">+</span>')}</div><p style="margin:0">계수를 모두 더하면?</p><div class="row" id="rw"><button class="st2" data-d="${-st}" aria-label="줄이기">-</button><input type="number" step="${st}" aria-label="계수의 합"><button class="st2" data-d="${st}" aria-label="늘리기">+</button><span class="vn">${p2(K[p.k].n)}</span></div><div class="hint" id="ht"></div><button class="go" id="chk">확인${EN}</button></div>`;
   if(!TCH)c.querySelector('input').select();kpad(c);toClip();
 }
 /* 답 읽기: 문자가 있는 항은 빈칸이 1, -만 쓰면 -1이다(1b는 b, -1b는 -b로 쓰니까). 숫자만 있는 항은 꼭 써야 한다(NaN) */
@@ -1270,7 +1258,7 @@ const GL=[
   c:'창고에 있는 상자는 주문이 오면 <b class="y">저절로</b> 나가요.<br>미리 쌓아 두면 좋아요!'},
  {t:'ZERO',st:()=>mm([[.4,1.3],[1.4,1.3]],'ok')+mc('b','3b',.4,1.3)+mc('b','-3b',1.4,1.3)+ar(94,57)+at(120,49,'<span class="zr">0!</span>')+ar(172,57)+fz('b',2,193,42),
   c:'합이 <b class="y">0</b>이면 출하구에 안 가도 돼요.<br><b class="y">바로 냉장창고로!</b>'},
- {t:'ITEM',st:()=>[['calc','대신 계산'],['ion','빨리 걷기'],['lift','자동 정리']].map(([k,n],i)=>at(14+i*96,18,`<div class="gi"><b>${i+1}</b>${spr(k,k==='lift'?3.4:4)}<span>${n}</span></div>`)).join(''),
+ {t:'ITEM',st:()=>[['calc','대신 계산'],['ion','빨리 걷기'],['lift','2종류 정리']].map(([k,n],i)=>at(14+i*96,18,`<div class="gi"><b>${i+1}</b>${spr(k,k==='lift'?3.4:4)}<span>${n}</span></div>`)).join(''),
   c:'레일에서 <b class="y">아이템</b>을 주워<br>숫자키로 써요.',
   T:{c:'레일에서 <b class="y">아이템</b>을 주워<br>아이템 칸을 눌러서 써요.'}}];
 function endlessGuide(){tutorial(()=>{store('sf_eg',1);endlessMenu()},GL)}
@@ -1438,7 +1426,7 @@ function vSeq(seed){
 /* 주문이 들어왔는데 모자란 종류는 더 자주 나온다. (싱글) */
 const WANT=.6,VWANT=.75; // 싱글, 대전
 const FADE_S=130,FADE_V=90; // 그림과 색이 사라지는 때(초): 싱글, 대전
-const sup=x=>x,hang=k=>(k==='n'?'상수':K[k].n)+'항';
+const sup=p2,hang=k=>(k==='n'?'상수':K[k].n)+'항';
 /* 창고에 든 항을 급한 주문부터 차례로 칸에 넣는다 */
 function fillSlots(ords,terms){const used={},m=new Map();ords.slice().sort((a,b)=>a.t-b.t).forEach(o=>{const u=used[o.k]||0;m.set(o,(terms[o.k]||[]).slice(u,u+o.need));used[o.k]=u+o.need});return m}
 const slots=(k,need,l,fin)=>`<span class="sls">${Array.from({length:need},(_,i)=>i<l.length?`<b class="on">${sup(lt(k,l[i]))}</b>`:`<b${fin?' class="on"':''}>${fin?'✓':k==='n'?'숫자':'□'+sup(K[k].n)}</b>`).join('')}</span>`;
@@ -1478,12 +1466,8 @@ const V_={
   open(M,T,b){V_.rm(T,[b]);const o=V_.occ(M,T),l=[];for(let y=1;y<M.RW;y++)for(let x=0;x<M.C;x++)if(!o.has(x+','+y))l.push([x,y,Math.hypot(x+.5-b.x,y+.5-b.y)]);l.sort((u,v)=>u[2]-v[2]);b.terms.forEach((x,i)=>l[i]&&V_.add(T,{k:x.k,c:x.c,x:l[i][0]+.5,y:l[i][1]+.5}))},
   lift(M,T){
     const fl=V_.floor(T),loose=fl.filter(i=>!i.big&&!i.pk&&!i.lock);if(loose.length<2)return '정리할 상자가 별로 없어요.';
-    const H=M.RW-1,base=new Set([(M.C-1)+','+M.PY,(M.C-1)+','+(M.PY+1)]);fl.filter(i=>!loose.includes(i)).forEach(i=>{const l=Math.round(i.x-i.w/2);for(let k=0;k<i.w;k++)base.add((l+k)+','+Math.floor(i.y))});
-    const by={};loose.forEach(i=>(by[i.k]=by[i.k]||[]).push(i));const L=Object.values(by).sort((a,b)=>b.length-a.length);
-    for(let bands=1;bands<4;bands++){const occ=new Set(base),out=[],bh=Math.floor((H-(bands-1))/bands);let bi=0,col=0,ok=1;
-      for(const l of L){let p=0;while(p<l.length&&ok){if(col>=M.C){bi++;col=0;if(bi>=bands){ok=0;break}}const y0=1+bi*(bh+1);for(let y=y0;y<y0+bh&&p<l.length;y++)if(!occ.has(col+','+y)){occ.add(col+','+y);out.push([l[p++],col,y])}col++}col++}
-      if(ok){out.forEach(([i,x,y])=>{i.x=x+.5;i.y=y+.5});T.dm=1;return null}}
-    return '바닥이 너무 꽉 찼어요!'},
+    const base=new Set([(M.C-1)+','+M.PY,(M.C-1)+','+(M.PY+1)]);fl.filter(i=>!loose.includes(i)).forEach(i=>{const l=Math.round(i.x-i.w/2);for(let k=0;k<i.w;k++)base.add((l+k)+','+Math.floor(i.y))});
+    const pl=liftPlan(M.C,M.RW,loose,base);if(pl.err)return pl.err;pl.out.forEach(([i,x,y])=>{i.x=x+.5;i.y=y+.5});T.dm=1;return null},
 };
 /* ======================================================================
    벨트 합체: 정해진 때에 두 벨트가 넓은 벨트 하나로 붙는다(대전만). 상자는 먼저 집는 사람이 가져간다.
@@ -1528,10 +1512,28 @@ function zDraw(){
   if(me.zp&&me.zp.gone&&(me.carry||performance.now()-me.zt>2500))me.zp=null;
   const z=!V.modal&&!M.end&&!M.T[0].over?zTgt(M,me):null;
   (M.B||[]).forEach(b=>{const h=b.pend||(me.zp===b?me:null),on=h||(ph===2&&zOn(M,b));if(!on){if(b.el){b.el.remove();b.el=null}return}
-    if(!b.el||!b.el.isConnected){const e=document.createElement('div');e.className='it mb1';e.style.width=e.style.height=MG.big*t+'px';e.innerHTML=`<div class="cd" style="${cv(b.k)}"><b>${lt(b.k,b.c)}</b></div>`;m.appendChild(e);b.el=e;b.ft=0}
+    if(!b.el||!b.el.isConnected){const e=document.createElement('div');e.className='it mb1';e.style.width=e.style.height=MG.big*t+'px';e.innerHTML=`<div class="cd" style="${cv(b.k)}"><b>${p2(lt(b.k,b.c))}</b></div>`;m.appendChild(e);b.el=e;b.ft=0}
     if(b.ft!==t){b.ft=t;b.el.style.width=b.el.style.height=MG.big*t+'px';fitB(b,t*MG.big,false)}
     const x=h?h.x+.1:b.x,y=h?(h.T.id?M.RW-h.y:M.RW+h.y)-.62:M.RW;b.el.style.transform=`translate(${Math.round((x-MG.big/2)*t)}px,${Math.round((y-MG.big/2)*t)}px)${h?` scale(${.74/MG.big})`:''}`;b.el.classList.toggle('cy',!!h);b.el.classList.toggle('tg',b===z||!!TC.g&&TC.g.i===b)});
   return z;
+}
+/* 지게차(싱글, 대전): 흩어진 종류 가운데 상자가 많은 것부터 최대 LIFTK종류만 한 무더기로 모은다. 나머지 상자는 그 자리에 둔다.
+   다른 종류와 맞닿지 않는 빈자리에서, 옮길 거리가 가장 짧은 곳을 고른다 */
+const LIFTK=2;
+function liftPlan(C,RW,loose,base){
+  const at=new Map(),key=(x,y)=>x+','+y,cell=i=>key(Math.floor(i.x),Math.floor(i.y)),by={};loose.forEach(i=>{at.set(cell(i),i.k);(by[i.k]=by[i.k]||[]).push(i)});
+  const parts=l=>{const S=new Set(l.map(cell));let n=0;while(S.size){n++;const q=[S.values().next().value];S.delete(q[0]);while(q.length){const [x,y]=q.pop().split(',').map(Number);D4.forEach(([a,b])=>{const k=key(x+a,y+b);if(S.delete(k))q.push(k)})}}return n};
+  const dirty=l=>l.some(i=>D4.some(([a,b])=>{const k=at.get(key(Math.floor(i.x)+a,Math.floor(i.y)+b));return k&&k!==i.k}));
+  const todo=Object.values(by).filter(l=>l.length>1&&(parts(l)>1||dirty(l))).sort((a,b)=>b.length-a.length);if(!todo.length)return {err:'정리할 상자가 별로 없어요.'};
+  const out=[];let done=0;
+  for(const l of todo){if(done>=LIFTK)break;const k=l[0].k,own=new Set(l.map(cell));
+    const ok=(x,y)=>x>=0&&x<C&&y>=1&&y<RW&&!base.has(key(x,y))&&(!at.has(key(x,y))||own.has(key(x,y)))&&!D4.some(([a,b])=>{const h=key(x+a,y+b);return at.has(h)&&!own.has(h)});
+    let best=null,bd=1e9;
+    for(let sy=1;sy<RW;sy++)for(let sx=0;sx<C;sx++){if(!ok(sx,sy))continue;
+      const seen=new Set([key(sx,sy)]),fr=[[sx,sy]],got=[];while(fr.length&&got.length<l.length){fr.sort((a,b)=>Math.hypot(a[0]-sx,a[1]-sy)-Math.hypot(b[0]-sx,b[1]-sy));const [x,y]=fr.shift();got.push([x,y]);D4.forEach(([a,b])=>{const h=key(x+a,y+b);if(!seen.has(h)&&ok(x+a,y+b)){seen.add(h);fr.push([x+a,y+b])}})}
+      if(got.length<l.length)continue;const d=l.reduce((q,i)=>q+Math.hypot(i.x-sx-.5,i.y-sy-.5),0)+got.filter(g=>g[1]<2).length*2;if(d<bd){bd=d;best=got}}
+    if(!best)continue;own.forEach(h=>at.delete(h));best.forEach(([x,y],n)=>{at.set(key(x,y),k);out.push([l[n],x,y])});done++}
+  return done?{out}:{err:'바닥이 너무 꽉 차서 지게차가 못 들어가요!'};
 }
 function vMove(M,a,dt){
   if(a.busy)a.ax=a.ay=0;if(a.boost>0)a.boost-=dt;
@@ -1649,7 +1651,7 @@ function vFit(){
 }
 const vFs=i=>fitB(i,V.t,V.M.pic&&V.t>=32);
 function vEl(T,i){
-  const sm=x=>x,e=document.createElement('div');e.className='it nw'+(i.big?' big':'')+(i.pk?' pk':'')+(i.item?' itm':'');
+  const sm=p2,e=document.createElement('div');e.className='it nw'+(i.big?' big':'')+(i.pk?' pk':'')+(i.item?' itm':'');
   e.innerHTML=i.big?`<div class="cd"><b>${sm(i.txt)}</b></div>`:i.item?`<div class="cd" style="--c:#00E436"><i class="sp s-${i.item}"></i><b>${ITEM[i.item].s}</b></div>`:`<div class="cd" style="${cv(i.k)}">${V.M.pic?`<i class="sp s-${i.k}"></i>`:''}<b>${sm(lt(i.k,i.c,i.fr))}</b>${i.pk?`<span class="cnt">${i.n}상자</span>`:''}</div>`;
   T.y.appendChild(e);i.el=e;T.els.push(i);vFs(i);
 }
@@ -1670,7 +1672,7 @@ function vDraw(){
   const zt=zDraw(),tg=run&&!me.carry&&!me.zp&&!zt&&!(TC.g&&TC.g.i&&TC.g.i.z)?TC.g&&TC.g.i&&!TC.g.i.gone&&TC.g.i||V_.tgt(my,me):null;if(V.tg!==tg){V.tg&&V.tg.el&&V.tg.el.classList.remove('tg');tg&&tg.el.classList.add('tg');V.tg=tg}
   const np=run&&me.carry&&me.carry.pk&&V_.nearPort(M,me),q=np?[M.C-1,M.PY]:run&&me.carry?TC.g&&TC.g.q||V_.dropTile(M,my,me):null,gh=v$('.gh');gh.hidden=!q;if(q)gh.style.cssText=`width:${(np?1:me.carry.w)*t}px;height:${(np?2:1)*t}px;transform:translate(${q[0]*t}px,${q[1]*t}px)`;
   let k='',tx='',bx=null,dn=0;if(np){k='SPACE';tx='출하';bx=[M.C-1,M.C,M.PY]}else if(tg){let u=tg;if(tg.belt&&!tg.item){u=V_.tgt(my,me,x=>!x.belt)||tg;dn=u!==tg}if(u.big&&!u.belt){k='Q';tx='열기'}else if(u.item){k='SPACE';tx='줍기'}else if(!u.belt&&!u.pk&&!u.big){if(my.gk!==u||V.gt!==my.items.length){my.gk=u;V.gt=my.items.length;my.gg=V_.groups(my).find(g=>g.includes(u))}const g=my.gg;if(g&&g.length>1&&V_.pure(g)){k='E';tx='계산하기';bx=[Math.min(...g.map(i=>i.x-.5)),Math.max(...g.map(i=>i.x+.5)),Math.min(...g.map(i=>i.y-.5)),Math.max(...g.map(i=>i.y+.5))]}}if(k&&!bx)bx=[u.x-u.w/2,u.x+u.w/2,u.y-.5,u.y+.5]}
-  tLit(k,tx,!!me.carry);const pr=v$('.pr');pr.hidden=!k;if(k){if(pr.dataset.k!==k+tx+TCH){pr.dataset.k=k+tx+TCH;pr.dataset.a=k;pr.innerHTML=TCH?tx:`<b>${k}</b>${tx}`}const w=pr.offsetWidth,h=pr.offsetHeight;pr.style.transform=`translate(${Math.round(clamp((bx[0]+bx[1])/2*t-w/2,2,M.C*t-w-2))}px,${Math.round(dn?Math.min(bx[3]*t+8,M.RW*t-h-2):Math.max(2,bx[2]*t-6-h))}px)`}
+  tLit(k,tx,!!me.carry);const pr=v$('.pr');pr.hidden=!k;if(k){const cn=k==='E'?my.inv.calc:0,ky=k+tx+TCH+cn;if(pr.dataset.k!==ky){pr.dataset.k=ky;prFill(pr,k,tx,cn)}const w=pr.offsetWidth,h=pr.offsetHeight;pr.style.transform=`translate(${Math.round(clamp((bx[0]+bx[1])/2*t-w/2,2,M.C*t-w-2))}px,${Math.round(dn?Math.min(bx[3]*t+8,M.RW*t-h-2):Math.max(2,bx[2]*t-6-h))}px)`}
 }
 function vHud(f){
   const M=V.M,sec=Math.max(0,Math.ceil(VC.time-M.el));if(sec!==V.sec){V.sec=sec;const c=v$('.vclk b');c.textContent=Math.floor(sec/60)+':'+pad(sec%60,2);c.classList.toggle('lowt',sec<=30);$('#tpc').textContent=c.textContent;$('#tpc').classList.toggle('lowt',sec<=30)}
@@ -1718,12 +1720,12 @@ function vClose(keep){if(!V||!V.modal)return;const g=V.modal.g;if(!keep){g.forEa
 const vBtns=x=>`<div class="hint"></div><button class="go" data-c="ok">확인</button>${x||''}<button class="go" data-c="no" style="background:#83769C">나중에</button>`;
 function vPack(){
   if(!vRun())return;const r=vNear();if(r.e)return vMsg(r.e);const g=r.g.slice().sort((a,b)=>a.y-b.y||a.x-b.x),n=V.M.T[0].inv.calc;
-  vModal({ty:'pack',g,tries:0},`<div class="ex">${g.map(i=>pill(i.k,i.c,i.fr)).join('<span class="op">+</span>')}</div><div class="row"><button class="st2" data-d="-1" aria-label="줄이기">-</button><input type="number" step="1" aria-label="계수의 합"><button class="st2" data-d="1" aria-label="늘리기">+</button><span class="vn">${K[g[0].k].n}</span></div>${vBtns(n?`<button class="go" data-c="calc" style="background:#29ADFF">계산기 ×${n}</button>`:'')}`);
+  vModal({ty:'pack',g,tries:0},`<div class="ex">${g.map(i=>pill(i.k,i.c,i.fr)).join('<span class="op">+</span>')}</div><div class="row"><button class="st2" data-d="-1" aria-label="줄이기">-</button><input type="number" step="1" aria-label="계수의 합"><button class="st2" data-d="1" aria-label="늘리기">+</button><span class="vn">${p2(K[g[0].k].n)}</span></div>${vBtns(n?`<button class="go" data-c="calc" style="background:#29ADFF">계산기 ×${n}</button>`:'')}`);
 }
 function vOpen(){
   if(!vRun())return;const a=V.me;if(a.carry)return vMsg(a.carry.big?'바닥에 내려놓고 Q!':'들고 있는 상자를 먼저 내려놓아요.');
   const b=V_.tgt(V.M.T[0],a,x=>x.big);if(!b)return vMsg('큰 상자 가까이에서 Q를 눌러요.');if(b.belt)return vMsg('큰 상자를 집어서 바닥에 놓은 뒤 Q!');
-  vModal({ty:'big',b,g:[b],tries:0},`<div class="ex"><span class="t" style="--c:#FFA300;font-size:15px">${b.txt}</span></div><div class="row o">${b.terms.map(x=>`<input type="number" step="1" aria-label="${kname(x.k)}의 계수"><span class="vn">${K[x.k].n}</span>`).join('<span class="op">+</span>')}</div>${vBtns()}`);
+  vModal({ty:'big',b,g:[b],tries:0},`<div class="ex"><span class="t" style="--c:#FFA300;font-size:15px"><span>${p2(b.txt)}</span></span></div><div class="row o">${b.terms.map(x=>`<input type="number" step="1" aria-label="${kname(x.k)}의 계수"><span class="vn">${p2(K[x.k].n)}</span>`).join('<span class="op">+</span>')}</div>${vBtns()}`);
 }
 function vCheck(){
   const m=V.modal;if(!m||m.lock)return;const M=V.M,T=M.T[0],c=v$('.vcalc'),v=[...c.querySelectorAll('input')].map((i,n)=>rd(i,m.ty==='big'?m.b.terms[n].k:m.g[0].k)),h=c.querySelector('.hint');if(v.some(isNaN)){h.textContent=m.ty==='big'?'숫자만 있는 항은 '+NEED:NEED;return}
@@ -1745,7 +1747,7 @@ function vItem(k){
   if(k==='calc'){const r=vNear();if(r.e)return vMsg(r.e);if(T.rem)return vReq(null,'c',r.g.map(i=>i.id).join('.'));T.inv.calc--;V_.pack(M,T,r.g)}
   else if(k==='ion'){T.inv.ion--;V.me.boost=15;if(T.rem)vReq(null,'i');M.ev(T,'SPEED UP!','#29ADFF')}
   else if(T.rem)vReq(null,'f');
-  else{const e=V_.lift(M,T);if(e)return vMsg(e);T.inv.lift--;T.y.classList.add('lifting');setTimeout(()=>T.y.classList.remove('lifting'),700);M.ev(T,'지게차 출동!','#FFA300')}
+  else{const e=V_.lift(M,T);if(e)return vMsg(e);T.inv.lift--;T.y.classList.add('lifting');setTimeout(()=>T.y.classList.remove('lifting'),700);M.ev(T,'지게차 출동! 2종류 정리','#FFA300')}
   T.dh=1;
 }
 function vKey(e){
@@ -1988,7 +1990,7 @@ function netStart(R){
     else if(c==='o'){const b=it(x);a.busy=0;if(!mine(b)||!b.big)return;b.lock=null;T.score+=+y?50:100;T.dh=1;V_.open(M,T,b)}
     else if(c==='z'){const b=(M.B||[]).find(b=>b.key===x);if(b&&!a.carry)zGive(M,a,b)}
     else if(c==='i'&&T.inv.ion){T.inv.ion--;T.dh=1}
-    else if(c==='f'&&T.inv.lift&&!V_.lift(M,T)){T.inv.lift--;T.dh=1;M.ev(T,'지게차 출동!','#FFA300')}};
+    else if(c==='f'&&T.inv.lift&&!V_.lift(M,T)){T.inv.lift--;T.dh=1;M.ev(T,'지게차 출동! 2종류 정리','#FFA300')}};
   M.T[0].A.forEach(a=>{if(a!==me)on('q/'+slotOf(a),'child_added',v=>{if(!X.lead)return;const s=v.val();v.ref.remove().catch(()=>{});if(a.rem&&!M.end)doReq(a,String(s))})});
   X.hold=hold;
   /* ---- 벨트 합체: 상자 목록과 임자 ---- */
